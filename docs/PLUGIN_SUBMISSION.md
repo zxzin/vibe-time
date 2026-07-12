@@ -1,5 +1,7 @@
 # VibeTiming Plugin Submission
 
+> Archived plan. VibeTiming 1.1.0 uses a public GitHub Marketplace and the public Site instead of the OpenAI universal directory. This document is retained only as historical submission material.
+
 ## Submission type
 
 - Type: With MCP + bundled skill

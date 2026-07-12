@@ -14,7 +14,16 @@ const skillArchive = path.join(releaseDir, `vibe-timing-skill-${version}.zip`);
 fs.rmSync(releaseDir, { recursive: true, force: true });
 fs.mkdirSync(releaseDir, { recursive: true });
 
-execFileSync("zip", ["-qr", pluginArchive, "vibe-timing", "-x", "vibe-timing/qa/*"], { cwd: path.join(root, "plugins") });
+execFileSync("zip", [
+  "-qr",
+  pluginArchive,
+  "vibe-timing",
+  "-x",
+  "vibe-timing/mcp/*",
+  "vibe-timing/qa/*",
+  "vibe-timing/ui/*",
+  "vibe-timing/scripts/*",
+], { cwd: path.join(root, "plugins") });
 execFileSync("zip", ["-qr", skillArchive, "vibe-timing"], { cwd: path.join(root, "plugins", "vibe-timing", "skills") });
 
 const archives = [pluginArchive, skillArchive];

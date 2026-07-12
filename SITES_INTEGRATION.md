@@ -1,9 +1,9 @@
-# VibeTiming: Plugin + Sites + GitHub
+# VibeTiming: GitHub Marketplace + Sites
 
 ## Product split
 
-- **Codex plugin:** the native entry point. Mention VibeTiming, call `open_arcade`, and play inside Codex without leaving the task.
-- **ChatGPT Site:** the zero-install demo and shareable edition. Open a URL in the Codex browser sidebar or any supported browser.
+- **Codex plugin:** a lightweight launcher. Mention VibeTiming and the arcade opens in the Codex side browser.
+- **ChatGPT Site:** the live game surface and zero-install edition. Open the URL in Codex or any supported browser.
 - **Shared game source:** `games/` contains independent game modules; `packages/arcade-core/` contains the shell. One build emits identical plugin and Site arcades.
 
 ## Why both surfaces matter
@@ -12,21 +12,21 @@ The Site removes installation friction and gives the project a link for demos, t
 
 ## Infrastructure
 
-Version 1 needs no owned server. The plugin runs a local stdio MCP server and saves progress locally. The Site is hosted by ChatGPT Sites and uses browser-local storage. There are no accounts, external APIs, D1 databases, or R2 buckets.
+Version 1 needs no owned server. The launcher opens the Site, which is hosted by ChatGPT Sites and uses browser-local storage. There are no accounts, external APIs, D1 databases, or R2 buckets. The repository keeps a local MCP implementation only for development and offline preview.
 
 Add hosted persistence only if a later version needs cross-device profiles, global leaderboards, shared challenges, or user-generated content. Those features can use Sites-managed storage without changing the three core games.
 
 ## Release flow
 
 1. Change a game module or the shared arcade core.
-2. Validate the local plugin.
+2. Validate the launcher plugin and direct game links.
 3. Build the Site; its prebuild step syncs the shared arcade automatically.
-4. Release a new plugin version for native Codex users.
-5. Save and deploy a new Sites version for URL users.
+4. Deploy the Site so game changes are immediately available.
+5. Release a new GitHub Marketplace plugin version only when launcher metadata or behavior changes.
 
-## Current private Site
+## Current public Site
 
-The existing Coding Breaks preview will be replaced by the public VibeTiming release after final release validation.
+https://coding-breaks-arcade.zinxoory.chatgpt.site
 
 ## Official references
 

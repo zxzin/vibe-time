@@ -1,4 +1,18 @@
-# VibeTiming 1.0.0
+# VibeTiming 1.1.0
+
+VibeTiming now uses a public GitHub marketplace as its primary distribution channel.
+
+## Easier install and updates
+
+- Added one-command installers for macOS, Linux, and Windows.
+- Fixed the marketplace repository path and verified installation from a clean Codex home.
+- Turned the installed plugin into a lightweight side-browser launcher, removing the local Node.js/MCP server requirement.
+- Added direct links that open any named game immediately.
+- Reduced the downloadable plugin bundle to launcher metadata, the skill, and brand assets.
+- Kept the public Site as a zero-install play option.
+- Game updates appear immediately on the Site; launcher updates are delivered by refreshing the GitHub marketplace.
+
+## VibeTiming 1.0.0
 
 VibeTiming is a lightweight 12-game pixel arcade for short breaks while code runs.
 
