@@ -1,0 +1,14 @@
+{
+  "name": "vibe-time",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open pixel mini-game platform for the moments while code runs.",
+  "license": "MIT",
+  "author": "Zinx",
+  "scripts": {
+    "build": "node scripts/build-arcade.cjs",
+    "validate:games": "node scripts/validate-games.cjs",
+    "validate:plugin": "node scripts/validate-plugin.cjs",
+    "test": "npm run build && npm run validate:games && npm run validate:plugin && node --test tests/*.test.cjs"
+  }
+}

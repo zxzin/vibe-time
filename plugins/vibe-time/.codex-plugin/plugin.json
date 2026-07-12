@@ -1,0 +1,26 @@
+{
+  "name": "vibe-time",
+  "version": "0.1.0",
+  "description": "An open pixel arcade for the moments while your code runs.",
+  "author": {
+    "name": "Zinx"
+  },
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Vibe Time",
+    "shortDescription": "Tiny games while your code runs.",
+    "longDescription": "Open a lightweight pixel arcade in Codex. Pick Bug Smash, Stack Drop, or Lane Dodge and start playing in seconds. Built as an open game platform by Zinx.",
+    "developerName": "Zinx",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive UI",
+      "Local progress",
+      "Open game platform"
+    ],
+    "defaultPrompt": "Open Vibe Time and let me pick a game.",
+    "brandColor": "#2F7D5A",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "mcpServers": "./.mcp.json"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "bugs",
+  "slug": "bug-smash",
+  "version": "1.0.0",
+  "order": 10,
+  "title": "Bug Smash",
+  "description": "See a bug? Click it. You have 30 seconds.",
+  "entry": "index.js",
+  "controls": ["pointer"],
+  "durationSeconds": 30,
+  "author": "Zinx",
+  "license": "MIT"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "replace-me",
+  "slug": "_template",
+  "version": "0.1.0",
+  "order": 100,
+  "title": "Replace Me",
+  "description": "One short sentence that explains the game.",
+  "entry": "index.js",
+  "controls": ["pointer"],
+  "durationSeconds": 30,
+  "author": "Your GitHub name",
+  "license": "MIT"
+}

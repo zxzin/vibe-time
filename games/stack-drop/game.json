@@ -1,0 +1,13 @@
+{
+  "id": "stack",
+  "slug": "stack-drop",
+  "version": "1.0.0",
+  "order": 20,
+  "title": "Stack Drop",
+  "description": "Line it up and drop. Miss the tower and it is over.",
+  "entry": "index.js",
+  "controls": ["pointer", "space"],
+  "durationSeconds": null,
+  "author": "Zinx",
+  "license": "MIT"
+}

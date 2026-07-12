@@ -1,0 +1,11 @@
+{
+  "product": "Vibe Time",
+  "version": "0.1.0",
+  "contentVersion": "2026.07.12.1",
+  "developer": "Zinx",
+  "games": {
+    "bugs": "1.0.0",
+    "stack": "1.0.0",
+    "dodge": "1.0.0"
+  }
+}

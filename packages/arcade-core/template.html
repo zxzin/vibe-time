@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <title>Vibe Time by Zinx</title>
+  <style>
+    :root {
+      --paper: oklch(0.985 0.008 120);
+      --surface: oklch(1 0 0);
+      --ink: oklch(0.25 0.035 155);
+      --muted: oklch(0.56 0.025 155);
+      --line: oklch(0.9 0.018 145);
+      --moss: oklch(0.55 0.119 160);
+      --moss-dark: oklch(0.42 0.105 160);
+      --amber: oklch(0.72 0.15 65);
+      --coral: oklch(0.67 0.18 28);
+      --blue: oklch(0.64 0.12 245);
+      --playfield: oklch(0.22 0.035 160);
+      --shadow: inset 0 1px 0 oklch(1 0 0 / .9), 0 8px 12px oklch(0.2 0.04 155 / 0.12);
+      --radius: 22px;
+    }
+
+    * { box-sizing: border-box; }
+    html { background: transparent; }
+    body {
+      margin: 0;
+      min-width: 300px;
+      color: var(--ink);
+      background: transparent;
+      font-family: ui-rounded, "SF Pro Rounded", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font: inherit; }
+    button, canvas { -webkit-tap-highlight-color: transparent; }
+
+    .app {
+      width: min(100%, 760px);
+      min-height: 520px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: color-mix(in oklch, var(--paper) 94%, transparent);
+      border: 1px solid color-mix(in oklch, white 72%, var(--line));
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 70px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: color-mix(in oklch, var(--surface) 82%, transparent);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark {
+      display: grid;
+      place-items: center;
+      width: 40px;
+      height: 40px;
+      flex: 0 0 auto;
+      color: white;
+      background: var(--moss);
+      border-radius: 12px;
+      box-shadow: inset 0 -3px 0 oklch(0.25 0.08 160 / .22);
+    }
+    .brand-mark svg { width: 25px; height: 25px; }
+    .brand-copy { min-width: 0; }
+    .brand-copy strong { display: block; font-size: 16px; letter-spacing: -.02em; }
+    .brand-copy span { display: block; margin-top: 2px; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .by-zinx {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      padding: 0 9px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--muted);
+      background: color-mix(in oklch, var(--surface) 72%, transparent);
+      font: 800 10px/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .08em;
+    }
+
+    .icon-button, .back-button {
+      min-width: 44px;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--surface);
+      cursor: pointer;
+      transition: transform 150ms ease, background 150ms ease, border-color 150ms ease;
+    }
+    .icon-button:hover, .back-button:hover { background: var(--paper); border-color: color-mix(in oklch, var(--moss) 35%, var(--line)); }
+    .icon-button:active, .back-button:active { transform: translateY(1px) scale(.98); }
+    .icon-button:focus-visible, .back-button:focus-visible, .game-card:focus-visible, .primary:focus-visible, .secondary:focus-visible, canvas:focus-visible {
+      outline: 3px solid color-mix(in oklch, var(--moss) 60%, white);
+      outline-offset: 2px;
+    }
+    .back-button { display: none; padding: 0 14px; gap: 7px; align-items: center; }
+    .back-button.visible { display: inline-flex; }
+    .sound-off::after { content: "×"; margin-left: -5px; color: var(--coral); font-weight: 900; }
+
+    main { padding: 22px; }
+    .shelf-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 18px; }
+    .eyebrow { margin: 0 0 5px; color: var(--moss-dark); font-size: 12px; font-weight: 800; letter-spacing: .09em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(24px, 5vw, 34px); line-height: 1.05; letter-spacing: -.035em; text-wrap: balance; }
+    .shelf-note { max-width: 240px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.5; text-align: right; }
+
+    .game-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; }
+    .game-card {
+      position: relative;
+      min-height: 250px;
+      padding: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      color: var(--ink);
+      background: var(--surface);
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 3px 0 oklch(0.2 0.03 160 / .08);
+      transition: transform 180ms cubic-bezier(.2,.8,.2,1), box-shadow 180ms ease, border-color 180ms ease;
+    }
+    .game-card:hover { transform: translateY(-3px); border-color: color-mix(in oklch, var(--accent) 45%, var(--line)); box-shadow: 0 6px 0 oklch(0.2 0.03 160 / .1); }
+    .game-card:active { transform: translateY(-1px) scale(.99); }
+    .card-art { position: relative; height: 132px; overflow: hidden; background: color-mix(in oklch, var(--accent) 15%, var(--paper)); border-bottom: 1px solid var(--line); }
+    .card-copy { padding: 15px; }
+    .card-copy strong { display: block; font-size: 17px; letter-spacing: -.025em; }
+    .card-copy p { min-height: 38px; margin: 6px 0 12px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+    .card-meta { display: flex; align-items: center; justify-content: space-between; color: var(--muted); font-size: 11px; font-weight: 700; }
+    .best { color: var(--ink); }
+    .game-card[data-game="bugs"] { --accent: var(--coral); }
+    .game-card[data-game="stack"] { --accent: var(--amber); }
+    .game-card[data-game="dodge"] { --accent: var(--blue); }
+
+    .shelf-actions { display: flex; align-items: center; gap: 10px; margin: -3px 0 14px; }
+    .quick-play {
+      min-height: 42px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 10px;
+      color: white;
+      background: var(--moss);
+      box-shadow: inset 0 -3px 0 var(--moss-dark);
+      font: 850 12px/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+      letter-spacing: .04em;
+      cursor: pointer;
+    }
+    .quick-play:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 var(--moss-dark); }
+    .shelf-actions span { color: var(--muted); font-size: 12px; }
+
+    .bug-art .bug { position: absolute; width: 28px; height: 22px; border-radius: 50% 50% 44% 44%; background: var(--coral); box-shadow: inset 0 -4px 0 oklch(0.45 .17 28 / .5); }
+    .bug-art .bug::before, .bug-art .bug::after { content: ""; position: absolute; top: 8px; width: 9px; height: 3px; background: var(--ink); border-radius: 5px; }
+    .bug-art .bug::before { left: -7px; transform: rotate(25deg); }
+    .bug-art .bug::after { right: -7px; transform: rotate(-25deg); }
+    .bug-art .bug:nth-child(1) { left: 24%; top: 24%; transform: rotate(-12deg); }
+    .bug-art .bug:nth-child(2) { right: 18%; top: 54%; transform: rotate(17deg) scale(.75); }
+    .bug-art .crosshair { position: absolute; left: 54%; top: 28%; width: 46px; height: 46px; border: 3px solid var(--ink); border-radius: 50%; opacity: .78; }
+    .bug-art .crosshair::before, .bug-art .crosshair::after { content: ""; position: absolute; background: var(--ink); }
+    .bug-art .crosshair::before { width: 58px; height: 3px; left: -9px; top: 19px; }
+    .bug-art .crosshair::after { width: 3px; height: 58px; left: 19px; top: -9px; }
+
+    .stack-art .block { position: absolute; height: 20px; left: 50%; transform: translateX(-50%); border-radius: 4px; background: var(--amber); box-shadow: inset 0 -4px 0 oklch(.5 .13 65 / .35); }
+    .stack-art .block:nth-child(1) { bottom: 16px; width: 72%; }
+    .stack-art .block:nth-child(2) { bottom: 38px; width: 60%; margin-left: 5px; }
+    .stack-art .block:nth-child(3) { bottom: 60px; width: 48%; margin-left: -3px; }
+    .stack-art .block:nth-child(4) { bottom: 82px; width: 36%; margin-left: 5px; }
+    .stack-art .drop { position: absolute; top: 7px; left: 50%; width: 2px; height: 25px; background: color-mix(in oklch, var(--amber) 50%, transparent); }
+    .stack-art .drop::after { content: "↓"; position: absolute; top: 14px; left: -7px; color: var(--ink); font-weight: 900; }
+
+    .dodge-art { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 20px; gap: 7px; }
+    .dodge-art::before, .dodge-art::after { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: color-mix(in oklch, var(--blue) 25%, var(--line)); }
+    .dodge-art::before { left: 36%; } .dodge-art::after { right: 36%; }
+    .meteor { position: absolute; width: 34px; height: 34px; border-radius: 9px; background: var(--blue); box-shadow: inset 0 -5px 0 oklch(.45 .11 245 / .4); }
+    .meteor:nth-child(1) { left: 17%; top: 15px; }
+    .meteor:nth-child(2) { left: 50%; top: 47px; transform: translateX(-50%) scale(.72); }
+    .ship { position: absolute; right: 18%; bottom: 13px; width: 38px; height: 29px; border-radius: 10px 10px 14px 14px; background: var(--ink); }
+    .ship::before { content: ""; position: absolute; left: 13px; top: -11px; border-left: 6px solid transparent; border-right: 6px solid transparent; border-bottom: 14px solid var(--ink); }
+
+    .footer-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; color: var(--muted); font-size: 12px; }
+    .storage-state { display: inline-flex; align-items: center; gap: 8px; }
+    .footer-signature { font: 800 9px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; opacity: .68; }
+    .local-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 4px color-mix(in oklch, var(--moss) 15%, transparent); }
+
+    .play-view { display: none; }
+    .play-view.active { display: block; animation: enter 180ms ease-out both; }
+    .shelf-view.hidden { display: none; }
+    .game-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .game-title { min-width: 0; }
+    .game-title h1 { font-size: 23px; }
+    .game-title p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .hud { display: flex; gap: 7px; }
+    .hud-cell { min-width: 68px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 11px; background: var(--surface); text-align: center; }
+    .hud-cell span { display: block; color: var(--muted); font-size: 9px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    .hud-cell strong { display: block; margin-top: 2px; font-variant-numeric: tabular-nums; font-size: 17px; }
+
+    .stage-wrap { position: relative; overflow: hidden; border-radius: 18px; background: var(--playfield); box-shadow: inset 0 0 0 1px oklch(1 0 0 / .08); }
+    canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: crosshair; touch-action: manipulation; }
+    .stage-grid { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 0 1px oklch(1 0 0 / .05); }
+    .overlay { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; background: oklch(.19 .03 160 / .74); backdrop-filter: blur(6px); }
+    .overlay.hidden { display: none; }
+    .panel { width: min(100%, 330px); padding: 23px; border: 1px solid oklch(1 0 0 / .14); border-radius: 18px; color: white; background: oklch(.27 .04 160 / .96); text-align: center; box-shadow: 0 18px 50px oklch(0 0 0 / .28); }
+    .panel .game-glyph { display: grid; place-items: center; width: 58px; height: 58px; margin: 0 auto 13px; border-radius: 17px; background: var(--game-accent, var(--moss)); font-size: 27px; box-shadow: inset 0 -5px 0 oklch(0 0 0 / .16); }
+    .panel h2 { margin: 0; font-size: 23px; letter-spacing: -.035em; }
+    .panel p { margin: 8px 0 17px; color: oklch(.86 .015 160); font-size: 13px; line-height: 1.5; }
+    .panel .result-line { margin: 10px 0 18px; color: white; font-size: 17px; }
+    .panel .result-line strong { color: var(--amber); font-size: 28px; }
+    .button-row { display: flex; gap: 8px; }
+    .primary, .secondary { min-height: 46px; padding: 0 16px; border-radius: 12px; font-weight: 800; cursor: pointer; }
+    .primary { flex: 1; border: 0; color: white; background: var(--moss); box-shadow: inset 0 -3px 0 var(--moss-dark); }
+    .primary:hover { filter: brightness(1.06); }
+    .primary:active { transform: translateY(1px); box-shadow: inset 0 -1px 0 var(--moss-dark); }
+    .secondary { border: 1px solid oklch(1 0 0 / .18); color: white; background: transparent; }
+    .secondary:hover { background: oklch(1 0 0 / .08); }
+    .shortcut { display: inline-flex; align-items: center; min-height: 24px; padding: 0 7px; border: 1px solid oklch(1 0 0 / .18); border-bottom-width: 3px; border-radius: 6px; color: white; font-size: 11px; font-weight: 800; }
+
+    .controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; color: var(--muted); font-size: 12px; }
+    .controls strong { color: var(--ink); }
+    .lane-controls { display: none; gap: 8px; }
+    .lane-controls.visible { display: flex; }
+    .lane-controls button { width: 48px; min-height: 40px; border: 1px solid var(--line); border-radius: 10px; color: var(--ink); background: var(--surface); cursor: pointer; }
+    .lane-controls button:active { background: var(--paper); transform: translateY(1px); }
+    .status { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    @keyframes enter { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 620px) {
+      .app { min-height: 100dvh; border-radius: 0; border-inline: 0; }
+      main { padding: 16px; }
+      .game-grid { grid-template-columns: 1fr; }
+      .game-card { min-height: 150px; display: grid; grid-template-columns: 42% 1fr; }
+      .card-art { height: 100%; min-height: 150px; border-bottom: 0; border-right: 1px solid var(--line); }
+      .card-copy p { min-height: 0; }
+      .shelf-note { display: none; }
+      .brand-copy span { display: none; }
+      .game-head { align-items: flex-start; }
+      .hud-cell { min-width: 58px; padding-inline: 7px; }
+      .controls > span { max-width: 58%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; }
+    }
+  </style>
+</head>
+<body>
+  <section class="app" aria-label="Vibe Time mini-game arcade by Zinx">
+    <header class="topbar">
+      <div class="brand">
+        <button class="back-button" id="backButton" type="button" aria-label="Back to game selection">← Back</button>
+        <div class="brand-mark" id="brandMark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M11 18h26a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6h-5l-4-5h-8l-4 5h-5a6 6 0 0 1-6-6v-8a6 6 0 0 1 6-6Z" fill="currentColor"/><path d="M16 24v8m-4-4h8" stroke="#183126" stroke-width="3" stroke-linecap="round"/><circle cx="33" cy="25" r="2" fill="#E89538"/><circle cx="37" cy="31" r="2" fill="#E89538"/></svg>
+        </div>
+        <div class="brand-copy"><strong>Vibe Time</strong><span>Tiny games while your code runs.</span></div>
+      </div>
+      <div class="top-actions">
+        <span class="by-zinx" aria-label="Developed by Zinx">BY ZINX</span>
+        <button class="icon-button sound-off" id="soundButton" type="button" title="Sound is off by default" aria-label="Turn sound on">♪</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="shelf-view" id="shelfView">
+        <div class="shelf-head">
+          <div><p class="eyebrow">Vibe now · code later</p><h1>Low-stakes games for compile time.</h1></div>
+          <p class="shelf-note">No account. No loading screen.<br>Your best scores stay on this device.</p>
+        </div>
+        <div class="shelf-actions"><button class="quick-play" id="quickPlayButton" type="button">▶ QUICK PLAY</button><span>One random round. No setup.</span></div>
+        <div class="game-grid" id="gameGrid"></div>
+        <div class="footer-strip"><span class="storage-state"><span class="local-dot"></span><span id="storageLabel">Local mode · 0 rounds played</span></span><span class="footer-signature">VIBE TIME · ZINX</span></div>
+      </section>
+
+      <section class="play-view" id="playView">
+        <div class="game-head">
+          <div class="game-title"><p class="eyebrow" id="gameKicker">A quick round</p><h1 id="gameName">Bug Smash</h1><p id="gameInstruction">Click every bug you see</p></div>
+          <div class="hud"><div class="hud-cell"><span>Score</span><strong id="score">0</strong></div><div class="hud-cell"><span>Best</span><strong id="highScore">0</strong></div></div>
+        </div>
+        <div class="stage-wrap" id="stageWrap">
+          <canvas id="gameCanvas" width="720" height="405" tabindex="0" aria-label="Game area"></canvas>
+          <div class="stage-grid"></div>
+          <div class="overlay" id="overlay">
+            <div class="panel" id="startPanel">
+              <div class="game-glyph" id="gameGlyph">✦</div>
+              <h2 id="panelTitle">Bug Smash</h2>
+              <p id="panelText">Click bugs as they appear. Smash as many as you can in 30 seconds.</p>
+              <button class="primary" id="startButton" type="button">Start game</button>
+            </div>
+            <div class="panel" id="resultPanel" hidden>
+              <div class="game-glyph">✓</div>
+              <h2 id="resultTitle">Round over</h2>
+              <p class="result-line">Score <strong id="finalScore">0</strong></p>
+              <div class="button-row"><button class="secondary" id="changeButton" type="button">Change game</button><button class="primary" id="againButton" type="button">Play again</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="controls"><span id="controlHint"><strong>Controls:</strong> Click bugs</span><div class="lane-controls" id="laneControls"><button data-move="-1" type="button" aria-label="Move left">←</button><button data-move="1" type="button" aria-label="Move right">→</button></div><span>Press <span class="shortcut">Esc</span> to exit</span></div>
+      </section>
+    </main>
+    <div class="status" id="liveStatus" aria-live="polite"></div>
+  </section>
+  <script>/* VIBE_TIME_BUILD_INJECT */</script>
+</body>
+</html>

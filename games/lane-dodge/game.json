@@ -1,0 +1,13 @@
+{
+  "id": "dodge",
+  "slug": "lane-dodge",
+  "version": "1.0.0",
+  "order": 30,
+  "title": "Lane Dodge",
+  "description": "Move left or right. Stay alive and keep scoring.",
+  "entry": "index.js",
+  "controls": ["pointer", "arrow-left", "arrow-right"],
+  "durationSeconds": null,
+  "author": "Zinx",
+  "license": "MIT"
+}
