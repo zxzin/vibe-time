@@ -1,8 +1,28 @@
 # VibeTiming
 
-**Tiny pixel games while your code runs.**
+**Tiny pixel games while your code runs. Built by Zinx.**
 
-VibeTiming is an open mini-game platform for the Codex side panel, developed by **Zinx**. Every game is intentionally small: one primary input, one obvious goal, and a round short enough to fit between a prompt and a finished coding task.
+[Play now](https://coding-breaks-arcade.zinxoory.chatgpt.site) — no account or installation.
+
+## Install in Codex
+
+macOS / Linux:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/zxzin/vibe-timing/main/install.sh | sh
+```
+
+Windows PowerShell:
+
+```powershell
+irm https://raw.githubusercontent.com/zxzin/vibe-timing/main/install.ps1 | iex
+```
+
+Start a new Codex task and type `@VibeTiming`. That is the whole flow.
+
+The installer only runs the official Codex plugin commands shown in [Manual install](#manual-install). Re-run it whenever you want the newest plugin version.
+
+VibeTiming is an open mini-game platform for the Codex side panel. Every game has one primary input, one obvious goal, and a round short enough to fit between a prompt and a finished coding task.
 
 ## Play
 
@@ -42,14 +62,21 @@ node plugins/vibe-timing/scripts/preview.cjs
 
 Open `http://127.0.0.1:4173`.
 
-## Install in Codex
+## Manual install
 
 ```bash
-codex plugin marketplace add zxzin/vibe-time
+codex plugin marketplace add zxzin/vibe-timing --ref main
 codex plugin add vibe-timing@vibe-timing-zinx
 ```
 
-Then start a new Codex task and mention `@VibeTiming`.
+To update later:
+
+```bash
+codex plugin marketplace upgrade vibe-timing-zinx
+codex plugin add vibe-timing@vibe-timing-zinx
+```
+
+The installed plugin is a lightweight launcher skill. It opens the public arcade in Codex's side browser, so users do not need Node.js, a local server, an API key, or a VibeTiming account. Game updates appear immediately on the Site.
 
 ## Contribute a game
 

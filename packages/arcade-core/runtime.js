@@ -464,6 +464,8 @@
   renderCards();
   renderProgress();
   loadBridgeProgress();
-  const requested = window.openai?.toolOutput?.requestedGame || window.openai?.toolOutput?.structuredContent?.requestedGame;
+  const requested = window.openai?.toolOutput?.requestedGame
+    || window.openai?.toolOutput?.structuredContent?.requestedGame
+    || new URLSearchParams(window.location.search).get("game");
   if (games[requested]) openGame(requested);
 })();

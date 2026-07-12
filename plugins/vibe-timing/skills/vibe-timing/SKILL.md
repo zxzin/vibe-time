@@ -7,20 +7,20 @@ description: Open the VibeTiming 12-game mini arcade by Zinx. Use when the user 
 
 Open the arcade immediately. Do not ask setup questions and do not explain the plugin before opening it.
 
-Call the `open_arcade` tool from the `vibe-timing` MCP server.
+Use Codex's in-app browser and open the matching URL below. Keep the arcade in the side browser so the user can continue coding in the main task.
 
-- If the user names Bug Smash, pass `{"game":"bugs"}`.
-- If the user names Stack Drop, pass `{"game":"stack"}`.
-- If the user names Lane Dodge, pass `{"game":"dodge"}`.
-- If the user names Flap Byte, pass `{"game":"flap"}`.
-- If the user names Brick Break, pass `{"game":"bricks"}`.
-- If the user names Orbit Flip, pass `{"game":"orbit"}`.
-- If the user names Pulse Lock, pass `{"game":"pulse"}`.
-- If the user names Pixel Catch, pass `{"game":"catch"}`.
-- If the user names Copy Lights, pass `{"game":"lights"}`.
-- If the user names Hop Run, pass `{"game":"hop"}`.
-- If the user names One Putt, pass `{"game":"putt"}`.
-- If the user names Fuse Line, pass `{"game":"fuse"}`.
-- Otherwise, omit `game` so the game shelf opens.
+- Game shelf: `https://coding-breaks-arcade.zinxoory.chatgpt.site`
+- Bug Smash: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=bugs`
+- Stack Drop: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=stack`
+- Lane Dodge: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=dodge`
+- Flap Byte: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=flap`
+- Brick Break: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=bricks`
+- Orbit Flip: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=orbit`
+- Pulse Lock: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=pulse`
+- Pixel Catch: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=catch`
+- Copy Lights: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=lights`
+- Hop Run: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=hop`
+- One Putt: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=putt`
+- Fuse Line: `https://coding-breaks-arcade.zinxoory.chatgpt.site/arcade.html?game=fuse`
 
-The game UI is the response. Keep any accompanying text to one short sentence at most.
+If the in-app browser is unavailable or disabled, return the selected direct link instead. Do not start localhost, install dependencies, or call an MCP server. Keep accompanying text to one short sentence at most.

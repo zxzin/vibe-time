@@ -9,7 +9,7 @@ VibeTiming keeps a versioned local progress record with:
 - the five best runs for each game;
 - the latest 120 completed runs, including score, duration, and completion time.
 
-The browser build stores this in `localStorage`. The Codex plugin also merges it into `~/.vibe-timing/progress.json` through the local MCP server. Run IDs make repeated saves idempotent, and old `best + plays` or `~/.vibe-time` saves migrate automatically.
+The browser build and installed launcher experience store this in `localStorage`. The optional local-development MCP server can also merge it into `~/.vibe-timing/progress.json`. Run IDs make repeated saves idempotent, and old `best + plays` or `~/.vibe-time` saves migrate automatically.
 
 Scores from different games are never compared directly. Every game has its own personal ranking because their scoring scales are different.
 

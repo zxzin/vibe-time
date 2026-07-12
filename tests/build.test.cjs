@@ -16,5 +16,6 @@ test("plugin and Site use the same built arcade", () => {
   assert.match(plugin, /game:bug-smash@1\.0\.0/);
   assert.match(plugin, /game:stack-drop@1\.0\.0/);
   assert.match(plugin, /game:lane-dodge@1\.0\.0/);
+  assert.match(plugin, /URLSearchParams\(window\.location\.search\)/);
   assert.doesNotMatch(plugin, /Coding Breaks/);
 });
