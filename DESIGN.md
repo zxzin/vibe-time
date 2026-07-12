@@ -1,26 +1,26 @@
-# Vibe Time Design System
+# VibeTiming · Zinx Design System
 
 ## Intent
 
-Mood: a cheap pixel toy sitting beside a clean coding workspace—quiet at rest, lively only when touched. Deliberately low-fi, never careless.
+Mood: a cheap pixel toy inside a clean macOS-like glass shell—quiet while code runs, lively only when touched. The Zinx signature is liquid-glass material, pixel HUD grammar, restrained square-particle atmosphere, and direct English copy. Deliberately low-fi, never careless.
+
+The interface must not drift into generic arcade neon, a SaaS card dashboard, or thick comic framing. Pixel details carry state and interaction; they are not a background texture.
 
 ## Color
 
-Use a restrained product palette in OKLCH. White carries the shell; moss green marks primary actions and active state; amber and coral distinguish game personalities; deep neutral ink keeps the interface readable.
+Use an RGBW product palette in OKLCH. White carries the liquid-glass shell. Green marks primary actions and success. Red marks danger and failure. Blue marks information and speed. Each cartridge takes one of these colors as its lead while keeping RGBW feedback inside the game. Deep green-black ink keeps the interface readable. Color appears as refracted surface tint, small HUD tokens, and square pixel particles rather than large decorative blocks.
 
 ```css
 :root {
-  --color-bg: oklch(1 0 0);
-  --color-surface: oklch(0.975 0.008 160);
+  --color-bg: oklch(0.975 0.008 205);
+  --color-surface: oklch(0.995 0.003 190 / 0.58);
   --color-surface-strong: oklch(0.94 0.014 160);
   --color-ink: oklch(0.19 0.025 165);
   --color-muted: oklch(0.47 0.025 165);
-  --color-primary: oklch(0.55 0.119 160);
-  --color-primary-deep: oklch(0.43 0.105 160);
-  --color-amber: oklch(0.78 0.15 78);
-  --color-coral: oklch(0.67 0.17 28);
+  --color-green: oklch(0.55 0.119 160);
+  --color-green-deep: oklch(0.43 0.105 160);
+  --color-red: oklch(0.67 0.18 28);
   --color-blue: oklch(0.62 0.12 238);
-  --color-danger: oklch(0.58 0.18 25);
   --color-focus: oklch(0.68 0.14 160);
 }
 ```
@@ -31,16 +31,18 @@ Use the native system stack for instant rendering and a familiar desktop feel. U
 
 ## Layout
 
-The shell has two states: game shelf and active game. The shelf uses one dominant random-play action followed by three distinct game choices. Active games share a stable header, score area, playfield, pause/exit controls, and result panel. Avoid nested cards and unnecessary navigation.
+The shell has three states: game shelf, active game, and personal leaderboard. The shelf is deliberately blunt: one compact Random button and twelve equal game choices showing only artwork, name, and best score. Selecting a game starts it immediately. Active games share a stable header, score area, playfield, exit controls, and result panel. The leaderboard is a compact local stats view with summary totals, per-game top runs, and recent rounds. Avoid descriptions, nested cards, tutorials, and unnecessary navigation on the shelf.
 
 ## Components
 
-- Glass shell: translucent white surface, restrained blur, one-pixel rim, subtle lower shade.
-- Game tile: one clear game name, input hint, typical duration, and a live miniature motif.
+- Glass shell: translucent cool-white surface, controlled blur and saturation, one-pixel refractive rim, subtle lower shade.
+- Pixel atmosphere: sparse 2–4 px square particles behind the shell; never grids, scanlines, glow blobs, or textured fills.
+- Game cartridge: a 2:1 ImageGen gameplay cover, game name, and personal best only. Every cover must show the player, target, hazard, and direction clearly at sidebar size. Equal tiles are intentional because every choice has the same action and importance.
 - Primary action: moss fill with near-white text.
-- HUD chip: compact status or input label, never decorative prose.
+- HUD chip: compact status, local mode, input, or ready label with square state tokens; never decorative prose.
 - Playfield: dark neutral stage with high-contrast pieces and no textured background.
 - Result panel: score, best score, replay, and change-game actions.
+- Personal leaderboard: a `LOCAL` status chip, three aggregate counters, one per-game top-five list, and one recent-run list. Never compare raw scores between different games.
 
 ## Motion
 
@@ -48,4 +50,12 @@ Shell transitions use 150–220 ms ease-out motion. Game loops use requestAnimat
 
 ## Responsive Behavior
 
-Designed first for a compact Codex side panel. Below 620px, game tiles stack and playfield controls remain reachable. Above 620px, tiles form a three-column shelf. The playfield keeps a stable aspect ratio and never depends on hover. A quiet `BY ZINX` HUD token stays visible without competing with the game.
+Designed first for a compact Codex side panel. The shelf keeps three columns and grows vertically to four rows; artwork and labels tighten without wrapping or adding copy. The playfield keeps a stable aspect ratio and never depends on hover. A quiet `BY ZINX` HUD token stays visible without competing with the game.
+
+### Side-panel contract
+
+- Adapt from the available container width, not assumptions about the outer browser window.
+- Random, game names, scores, HUD values, Back, Play again, and Change game stay on one line. Use `flex-wrap: nowrap` and `white-space: nowrap`; truncate secondary text instead of wrapping controls.
+- Icons and labels share one horizontal alignment row. Legacy Grid placement properties must be reset when a control becomes Flex.
+- Below 520 px, reduce artwork, spacing, and secondary text before shrinking touch targets. Interactive controls remain at least 44 px high.
+- Below 360 px, hide optional score copy and instructions before changing the three-column information architecture.

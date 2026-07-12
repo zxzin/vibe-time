@@ -1,6 +1,6 @@
-# Vibe Time Site
+# VibeTiming Site
 
-The hosted edition of Vibe Time by Zinx: tiny pixel games for the moments while code is running.
+The hosted edition of VibeTiming by Zinx: tiny pixel games for the moments while code is running.
 
 ## Prerequisites
 

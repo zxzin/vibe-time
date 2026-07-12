@@ -1,0 +1,13 @@
+{
+  "id": "lights",
+  "slug": "copy-lights",
+  "version": "1.1.0",
+  "order": 90,
+  "title": "Copy Lights",
+  "description": "Watch the lights. Copy the pattern.",
+  "entry": "index.js",
+  "controls": ["pointer", "arrow-left", "arrow-right", "space"],
+  "durationSeconds": null,
+  "author": "Zinx",
+  "license": "MIT"
+}

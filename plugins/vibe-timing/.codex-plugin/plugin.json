@@ -1,0 +1,38 @@
+{
+  "name": "vibe-timing",
+  "version": "1.0.0",
+  "description": "An open pixel arcade for the moments while your code runs.",
+  "author": {
+    "name": "Zinx",
+    "url": "https://github.com/zxzin"
+  },
+  "homepage": "https://coding-breaks-arcade.zinxoory.chatgpt.site",
+  "repository": "https://github.com/zxzin/vibe-timing",
+  "license": "MIT",
+  "keywords": ["games", "arcade", "coding-break", "pixel"],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "VibeTiming",
+    "shortDescription": "Tiny games while your code runs.",
+    "longDescription": "Open a lightweight 12-game pixel arcade in Codex, keep personal run history, and compare per-game records locally. Built as an open game platform by Zinx.",
+    "developerName": "Zinx",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive UI",
+      "Local progress",
+      "Open game platform"
+    ],
+    "websiteURL": "https://coding-breaks-arcade.zinxoory.chatgpt.site",
+    "privacyPolicyURL": "https://github.com/zxzin/vibe-timing/blob/main/PRIVACY.md",
+    "termsOfServiceURL": "https://github.com/zxzin/vibe-timing/blob/main/TERMS.md",
+    "defaultPrompt": [
+      "Open VibeTiming and let me pick a game.",
+      "Open Bug Smash in VibeTiming.",
+      "Give me a random quick game while my code runs."
+    ],
+    "brandColor": "#2F7D5A",
+    "composerIcon": "./assets/icon.png",
+    "logo": "./assets/icon.png"
+  },
+  "mcpServers": "./.mcp.json"
+}

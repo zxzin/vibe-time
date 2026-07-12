@@ -1,14 +1,14 @@
 {
-  "name": "vibe-time-zinx",
+  "name": "vibe-timing-zinx",
   "interface": {
-    "displayName": "Vibe Time Zinx"
+    "displayName": "VibeTiming Zinx"
   },
   "plugins": [
     {
-      "name": "vibe-time",
+      "name": "vibe-timing",
       "source": {
         "source": "local",
-        "path": "./plugins/vibe-time"
+        "path": "./plugins/vibe-timing"
       },
       "policy": {
         "installation": "AVAILABLE",

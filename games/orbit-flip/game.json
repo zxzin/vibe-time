@@ -1,0 +1,13 @@
+{
+  "id": "orbit",
+  "slug": "orbit-flip",
+  "version": "1.1.0",
+  "order": 60,
+  "title": "Orbit Flip",
+  "description": "Click to reverse the orbit.",
+  "entry": "index.js",
+  "controls": ["pointer", "space"],
+  "durationSeconds": null,
+  "author": "Zinx",
+  "license": "MIT"
+}

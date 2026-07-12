@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "vibe-timing": {
+      "title": "VibeTiming",
+      "description": "A lightweight pixel arcade by Zinx.",
+      "cwd": ".",
+      "command": "node",
+      "args": ["./mcp/server.cjs"]
+    }
+  }
+}

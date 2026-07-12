@@ -1,0 +1,13 @@
+{
+  "id": "catch",
+  "slug": "pixel-catch",
+  "version": "1.1.0",
+  "order": 80,
+  "title": "Pixel Catch",
+  "description": "Move the tray. Catch the pixels.",
+  "entry": "index.js",
+  "controls": ["pointer", "arrow-left", "arrow-right"],
+  "durationSeconds": 30,
+  "author": "Zinx",
+  "license": "MIT"
+}

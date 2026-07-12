@@ -6,6 +6,7 @@ node_modules/
 **/.wrangler/
 **/qa/*.png
 *.log
+/release/
 .env
 .env.*
 !.env.example

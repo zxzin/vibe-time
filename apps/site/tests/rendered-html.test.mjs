@@ -23,16 +23,16 @@ async function render() {
   );
 }
 
-test("server-renders the Vibe Time site shell", async () => {
+test("server-renders the VibeTiming site shell", async () => {
   const response = await render();
   assert.equal(response.status, 200);
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /<title>Vibe Time by Zinx/);
-  assert.match(html, /Vibe Time arcade by Zinx/);
+  assert.match(html, /<title>VibeTiming by Zinx/);
+  assert.match(html, /VibeTiming arcade by Zinx/);
   assert.match(html, /src="\/arcade.html"/);
-  assert.match(html, /Vibe Time by Zinx/);
+  assert.match(html, /VibeTiming by Zinx/);
   assert.doesNotMatch(html, /codex-preview|react-loading-skeleton/);
 });
 
@@ -42,6 +42,15 @@ test("bundles the English shared arcade", async () => {
   assert.match(arcade, /Bug Smash/);
   assert.match(arcade, /Stack Drop/);
   assert.match(arcade, /Lane Dodge/);
+  assert.match(arcade, /Flap Byte/);
+  assert.match(arcade, /Brick Break/);
+  assert.match(arcade, /Orbit Flip/);
+  assert.match(arcade, /Pulse Lock/);
+  assert.match(arcade, /Pixel Catch/);
+  assert.match(arcade, /Copy Lights/);
+  assert.match(arcade, /Hop Run/);
+  assert.match(arcade, /One Putt/);
+  assert.match(arcade, /Fuse Line/);
   assert.match(arcade, /BY ZINX/);
   assert.doesNotMatch(arcade, /[一-龥]/);
 });

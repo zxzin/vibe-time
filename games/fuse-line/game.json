@@ -1,0 +1,13 @@
+{
+  "id": "fuse",
+  "slug": "fuse-line",
+  "version": "1.2.0",
+  "order": 120,
+  "title": "Fuse Line",
+  "description": "Click when both signals meet.",
+  "entry": "index.js",
+  "controls": ["pointer", "space"],
+  "durationSeconds": 30,
+  "author": "Zinx",
+  "license": "MIT"
+}

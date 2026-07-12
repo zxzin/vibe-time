@@ -1,4 +1,4 @@
-# Vibe Time Game API
+# VibeTiming Game API
 
 Each game calls `window.VIBE_GAMES.push(definition)` from its entry file. The build script injects every validated entry into the shared arcade.
 
@@ -23,6 +23,7 @@ Optional fields:
 - `start()` — reset all state for a new round
 - `frame(dt, now)` — update and draw one animation frame
 - `pointer(point, event)` — handle a canvas pointer action
+- `pointerMove(point, event)` — optionally track pointer movement for paddles or trays
 - `key(event)` — handle keyboard input
 - `move(direction)` — handle the shared left/right controls
 - `stop()` — clean up resources not owned by the arcade runtime

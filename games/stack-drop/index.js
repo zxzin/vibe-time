@@ -1,59 +1,230 @@
 window.VIBE_GAMES.push({
   id: "stack",
   name: "Stack Drop",
-  description: "Line it up and drop. Miss the tower and it is over.",
+  description: "Click to drop the block.",
   shortControl: "Click / Space",
-  kicker: "One-button tower",
-  instruction: "Line it up, then click or press Space",
-  panel: "Drop each moving block. Perfect placements build a score combo.",
+  kicker: "One button",
+  instruction: "Drop the block",
+  panel: "Click when the blocks line up.",
   hint: "Click / Space",
   glyph: "▰",
-  accent: "#e89538",
+  accent: "#2f7d5a",
   artClass: "stack-art",
   cardArt: '<i class="block"></i><i class="block"></i><i class="block"></i><i class="block"></i><i class="drop"></i>',
   create(api) {
     let state;
+    const palette = ["#2f7d5a", "#77a98e", "#4f87c7", "#e55945", "#d9e8e1", "#f7f8f4"];
+
+    function blockColor(index) { return palette[index % palette.length]; }
+
+    function drawBackdrop() {
+      const { ctx, colors } = api;
+      api.clear("#142c25");
+      ctx.fillStyle = "#10251f";
+      ctx.fillRect(0, 0, 720, 54);
+      ctx.fillStyle = "rgba(255,255,255,.035)";
+      ctx.fillRect(0, 347, 720, 58);
+
+      state.dust.forEach((dot) => {
+        ctx.globalAlpha = dot.alpha;
+        ctx.fillStyle = dot.color;
+        ctx.fillRect(dot.x, dot.y, dot.size, dot.size);
+      });
+      ctx.globalAlpha = 1;
+
+      state.skyline.forEach((building) => {
+        ctx.fillStyle = building.color;
+        ctx.fillRect(building.x, 347 - building.h, building.w, building.h);
+        ctx.fillStyle = "rgba(79,135,199,.18)";
+        for (let y = 355 - building.h; y < 338; y += 15) {
+          for (let x = building.x + 7; x < building.x + building.w - 5; x += 12) ctx.fillRect(x, y, 4, 5);
+        }
+      });
+
+      api.text(`${api.getScore()} HIGH`, 22, 31, 13, "#d8e3de");
+      const speedLevel = Math.min(5, 1 + Math.floor((state.speed - 170) / 48));
+      api.text(`SPEED ${"■".repeat(speedLevel)}${"□".repeat(5 - speedLevel)}`, 698, 31, 12, colors.moss, "right");
+    }
+
+    function drawBlock(block, moving = false) {
+      const { ctx } = api;
+      const color = moving ? "#f7f8f4" : blockColor(block.color);
+      ctx.fillStyle = "rgba(0,0,0,.22)";
+      ctx.fillRect(Math.round(block.x + 4), Math.round(block.y + block.h), Math.max(0, Math.round(block.w - 8)), 5);
+      ctx.fillStyle = color;
+      ctx.fillRect(Math.round(block.x), Math.round(block.y), Math.round(block.w), block.h);
+      ctx.fillStyle = moving ? "rgba(47,125,90,.28)" : "rgba(255,255,255,.2)";
+      ctx.fillRect(Math.round(block.x + 5), Math.round(block.y + 5), Math.max(0, Math.round(block.w - 10)), 4);
+      ctx.fillStyle = moving ? "rgba(47,125,90,.42)" : "rgba(0,0,0,.12)";
+      ctx.fillRect(Math.round(block.x + 5), Math.round(block.y + block.h - 6), Math.max(0, Math.round(block.w - 10)), 4);
+    }
+
+    function drawOffcut(piece) {
+      const { ctx } = api;
+      ctx.save();
+      ctx.translate(piece.x + piece.w / 2, piece.y + piece.h / 2);
+      ctx.rotate(piece.rotation);
+      ctx.fillStyle = blockColor(piece.color);
+      ctx.fillRect(-piece.w / 2, -piece.h / 2, piece.w, piece.h);
+      ctx.fillStyle = "rgba(255,255,255,.18)";
+      ctx.fillRect(-piece.w / 2 + 4, -piece.h / 2 + 4, Math.max(0, piece.w - 8), 4);
+      ctx.restore();
+    }
 
     function draw() {
       const { ctx, colors } = api;
-      api.clear("#213c31");
-      ctx.fillStyle = "rgba(255,255,255,.05)";
-      for (let y = 40; y < 380; y += 35) ctx.fillRect(0, y, 720, 1);
-      const palette = [colors.amber, "#f0b34d", "#d97b32", "#f2c96d"];
-      state.blocks.forEach((b) => { api.roundRect(b.x, b.y, b.w, b.h, 3, palette[b.color % palette.length]); ctx.fillStyle = "rgba(0,0,0,.12)"; ctx.fillRect(b.x + 5, b.y + b.h - 5, Math.max(0, b.w - 10), 3); });
-      const m = state.moving;
-      api.roundRect(m.x, m.y, m.w, m.h, 3, colors.white);
-      ctx.globalAlpha = .18; ctx.fillStyle = colors.amber; ctx.fillRect(m.x, m.y, m.w, m.h); ctx.globalAlpha = 1;
-      const score = api.getScore();
-      api.text(`${score} ${score === 1 ? "LEVEL" : "LEVELS"}`, 24, 35, 15, "#c9d8d1");
-      if (state.perfect >= 2) api.text(`PERFECT ×${state.perfect}`, 696, 35, 15, colors.amber, "right");
+      drawBackdrop();
+      ctx.save();
+      if (state.shake > 0) ctx.translate((Math.random() - .5) * state.shake * 12, (Math.random() - .5) * state.shake * 7);
+
+      state.blocks.forEach((block) => drawBlock(block));
+      state.offcuts.forEach(drawOffcut);
+
+      const moving = state.moving;
+      if (moving) {
+        ctx.globalAlpha = state.failed ? .86 : .16;
+        if (!state.failed) {
+          ctx.fillStyle = colors.moss;
+          ctx.fillRect(Math.round(moving.x - moving.dir * 20), Math.round(moving.y + 7), Math.round(moving.w), moving.h - 14);
+        }
+        ctx.globalAlpha = 1;
+        if (state.failed) {
+          ctx.save();
+          ctx.translate(moving.x + moving.w / 2, moving.y + moving.h / 2);
+          ctx.rotate(moving.rotation);
+          drawBlock({ x: -moving.w / 2, y: -moving.h / 2, w: moving.w, h: moving.h, color: state.blocks.length }, true);
+          ctx.restore();
+        } else {
+          drawBlock(moving, true);
+        }
+      }
+
+      if (state.landingPulse > 0 && state.blocks.length > 1) {
+        const top = state.blocks[state.blocks.length - 1];
+        ctx.globalAlpha = state.landingPulse;
+        ctx.fillStyle = state.perfect > 0 ? colors.moss : colors.white;
+        ctx.fillRect(top.x - 12, top.y - 4, top.w + 24, 3);
+        ctx.globalAlpha = 1;
+      }
+      ctx.restore();
+
+      if (state.callout.life > 0) {
+        const rise = (1 - state.callout.life) * 18;
+        ctx.globalAlpha = Math.min(1, state.callout.life * 4);
+        api.text(state.callout.text, 360, 92 - rise, 18, state.callout.color, "center");
+        ctx.globalAlpha = 1;
+      }
+
+      if (!state.failed) {
+        const below = state.blocks[state.blocks.length - 1];
+        ctx.globalAlpha = .22;
+        ctx.fillStyle = colors.white;
+        ctx.fillRect(Math.round(below.x), Math.round(state.moving.y + state.moving.h + 7), Math.round(below.w), 2);
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    function makeOffcut(moving, below, overlapLeft, overlapRight) {
+      let x;
+      let width;
+      let direction;
+      if (moving.x < overlapLeft) {
+        x = moving.x;
+        width = overlapLeft - moving.x;
+        direction = -1;
+      } else {
+        x = overlapRight;
+        width = moving.x + moving.w - overlapRight;
+        direction = 1;
+      }
+      if (width > 2) state.offcuts.push({ x, y: moving.y, w: width, h: moving.h, vx: direction * (55 + width), vy: 25, rotation: 0, spin: direction * (1.2 + width * .012), color: state.blocks.length });
+    }
+
+    function failDrop() {
+      state.failed = true;
+      state.failTimer = .72;
+      state.moving.vx = state.moving.dir * state.speed * .48;
+      state.moving.vy = 40;
+      state.moving.rotation = 0;
+      state.shake = 1;
+      state.callout = { text: "MISS", color: api.colors.coral, life: 1 };
+      api.beep(150, .08);
     }
 
     function drop() {
+      if (state.failed || state.lock > 0) return;
+      state.lock = .075;
       const below = state.blocks[state.blocks.length - 1];
-      const m = state.moving;
-      const nearPerfect = Math.abs(m.x - below.x) <= 6;
-      const left = nearPerfect ? below.x : Math.max(m.x, below.x);
-      const right = nearPerfect ? below.x + below.w : Math.min(m.x + m.w, below.x + below.w);
-      const overlap = right - left;
-      if (overlap <= 4) { api.finish("Missed the tower"); return; }
-      state.perfect = nearPerfect ? state.perfect + 1 : 0;
-      const block = { x: left, y: m.y, w: overlap, h: m.h, color: state.blocks.length };
+      const moving = state.moving;
+      const delta = moving.x - below.x;
+      const perfect = Math.abs(delta) <= 7;
+      const overlapLeft = perfect ? below.x : Math.max(moving.x, below.x);
+      const overlapRight = perfect ? below.x + below.w : Math.min(moving.x + moving.w, below.x + below.w);
+      const overlap = overlapRight - overlapLeft;
+
+      if (overlap <= 5) { failDrop(); return; }
+      if (!perfect) makeOffcut(moving, below, overlapLeft, overlapRight);
+
+      state.perfect = perfect ? state.perfect + 1 : 0;
+      const block = { x: overlapLeft, y: moving.y, w: overlap, h: moving.h, color: state.blocks.length };
       state.blocks.push(block);
-      api.addScore(1 + (state.perfect >= 3 ? 1 : 0));
-      api.beep(nearPerfect ? 560 : 340 + api.getScore() * 12, .035);
-      if (block.y < 115) state.blocks.forEach((b) => { b.y += 30; });
-      state.speed = Math.min(390, 180 + state.blocks.length * 13);
-      state.moving = { x: m.dir > 0 ? 18 : 702 - overlap, y: block.y - 35, w: overlap, h: 29, dir: -m.dir };
+      const points = 1 + (state.perfect >= 3 ? 1 : 0);
+      api.addScore(points);
+      api.beep(perfect ? 620 + Math.min(180, state.perfect * 18) : 340 + api.getScore() * 9, .038);
+      state.landingPulse = 1;
+      state.shake = perfect ? .32 : .18;
+      state.callout = perfect ? { text: state.perfect >= 3 ? `PERFECT ×${state.perfect}` : "PERFECT", color: api.colors.moss, life: 1 } : { text: `+${points}`, color: api.colors.white, life: .75 };
+
+      if (block.y < 145) {
+        state.blocks.forEach((item) => { item.y += 35; });
+        state.offcuts.forEach((item) => { item.y += 35; });
+      }
+      state.speed = Math.min(440, 174 + state.blocks.length * 14);
+      const nextWidth = Math.max(22, overlap);
+      state.moving = { x: moving.dir > 0 ? 18 : 702 - nextWidth, y: block.y - 35, w: nextWidth, h: 28, dir: -moving.dir };
     }
 
     return {
-      start() { state = { blocks: [{ x: 210, y: 350, w: 300, h: 29, color: 0 }], moving: { x: 20, y: 315, w: 240, h: 29, dir: 1 }, speed: 180, perfect: 0 }; },
+      start() {
+        state = {
+          blocks: [{ x: 205, y: 350, w: 310, h: 29, color: 0 }],
+          moving: { x: 22, y: 315, w: 250, h: 28, dir: 1 },
+          speed: 174,
+          perfect: 0,
+          offcuts: [],
+          failed: false,
+          failTimer: 0,
+          lock: 0,
+          shake: 0,
+          landingPulse: 0,
+          callout: { text: "", color: api.colors.white, life: 0 },
+          dust: Array.from({ length: 24 }, (_, i) => ({ x: 18 + Math.random() * 684, y: 68 + Math.random() * 250, size: i % 4 === 0 ? 4 : 2, alpha: .08 + Math.random() * .1, color: palette[i % palette.length] })),
+          skyline: Array.from({ length: 14 }, (_, i) => ({ x: i * 54 - 4, w: 32 + (i % 3) * 7, h: 24 + (i * 17 % 62), color: i % 2 ? "#17372e" : "#193c32" })),
+        };
+      },
       frame(dt) {
-        const m = state.moving;
-        m.x += state.speed * m.dir * dt;
-        if (m.x <= 18) { m.x = 18; m.dir = 1; }
-        if (m.x + m.w >= 702) { m.x = 702 - m.w; m.dir = -1; }
+        state.lock = Math.max(0, state.lock - dt);
+        state.shake = Math.max(0, state.shake - dt * 4.5);
+        state.landingPulse = Math.max(0, state.landingPulse - dt * 2.8);
+        state.callout.life = Math.max(0, state.callout.life - dt * 1.6);
+        state.offcuts.forEach((piece) => { piece.vy += 390 * dt; piece.x += piece.vx * dt; piece.y += piece.vy * dt; piece.rotation += piece.spin * dt; });
+        state.offcuts = state.offcuts.filter((piece) => piece.y < 470);
+
+        const moving = state.moving;
+        if (state.failed) {
+          moving.vy += 430 * dt;
+          moving.x += moving.vx * dt;
+          moving.y += moving.vy * dt;
+          moving.rotation += moving.dir * 2.4 * dt;
+          state.failTimer -= dt;
+          draw();
+          if (state.failTimer <= 0) api.finish("Missed the tower");
+          return;
+        }
+
+        moving.x += state.speed * moving.dir * dt;
+        if (moving.x <= 18) { moving.x = 18; moving.dir = 1; }
+        if (moving.x + moving.w >= 702) { moving.x = 702 - moving.w; moving.dir = -1; }
         draw();
       },
       pointer() { drop(); },
