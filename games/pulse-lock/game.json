@@ -1,0 +1,13 @@
+{
+  "id": "pulse",
+  "slug": "pulse-lock",
+  "version": "1.2.0",
+  "order": 70,
+  "title": "Pulse Lock",
+  "description": "Click inside the green zone.",
+  "entry": "index.js",
+  "controls": ["pointer", "space"],
+  "durationSeconds": 30,
+  "author": "Zinx",
+  "license": "MIT"
+}

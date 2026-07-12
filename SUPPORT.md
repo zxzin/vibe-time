@@ -1,7 +1,7 @@
 # Support
 
-- Bug reports: https://github.com/zxzin/vibe-time/issues
-- Security reports: https://github.com/zxzin/vibe-time/security/advisories
+- Bug reports: https://github.com/zxzin/vibe-timing/issues
+- Security reports: https://github.com/zxzin/vibe-timing/security/advisories
 - Game contribution guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Gameplay rules: [GAME_GUIDELINES.md](GAME_GUIDELINES.md)
 

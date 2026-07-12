@@ -1,8 +1,8 @@
-# Vibe Time Game Guidelines
+# VibeTiming Game Guidelines
 
 ## Product fit
 
-A Vibe Time game fills a coding wait window. The player should understand the goal within three seconds and control it while their other hand may still be on the keyboard or mouse.
+A VibeTiming game fills a coding wait window. The player should understand the goal within three seconds and control it while their other hand may still be on the keyboard or mouse.
 
 ## Required shape
 
@@ -36,4 +36,4 @@ Not allowed:
 
 ## Visual direction
 
-Use low-fi pixel forms, flat role colors, readable text, and a dark playfield inside the light Vibe Time shell. Low-fi means simple shapes and limited assets; it does not excuse unclear controls, inaccessible contrast, broken responsive layout, or copied art.
+Use low-fi pixel forms, flat role colors, readable text, and a dark playfield inside the light VibeTiming shell. Low-fi means simple shapes and limited assets; it does not excuse unclear controls, inaccessible contrast, broken responsive layout, or copied art.

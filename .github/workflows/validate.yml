@@ -1,4 +1,4 @@
-name: Validate Vibe Time
+name: Validate VibeTiming
 
 on:
   pull_request:

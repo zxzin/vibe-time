@@ -1,10 +1,10 @@
 # Privacy
 
-Vibe Time by Zinx does not require an account and does not include developer-controlled analytics, advertising, tracking pixels, or third-party game SDKs.
+VibeTiming by Zinx does not require an account and does not include developer-controlled analytics, advertising, tracking pixels, or third-party game SDKs.
 
 ## Local progress
 
-Best scores and total rounds are stored on the player's device. The local Codex plugin stores progress in `~/.vibe-time/progress.json`. The Site uses browser-local storage. Vibe Time does not transmit this progress to Zinx.
+Best scores and total rounds are stored on the player's device. The local Codex plugin stores progress in `~/.vibe-timing/progress.json` and can migrate an existing `~/.vibe-time` save. The Site uses browser-local storage. VibeTiming does not transmit this progress to Zinx.
 
 ## Hosting
 
@@ -16,4 +16,4 @@ Game modules are not allowed to collect personal data, access browser storage di
 
 ## Contact
 
-Open a privacy issue at https://github.com/zxzin/vibe-time/issues or use GitHub Security Advisories for sensitive reports.
+Open a privacy issue at https://github.com/zxzin/vibe-timing/issues or use GitHub Security Advisories for sensitive reports.

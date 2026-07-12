@@ -1,0 +1,13 @@
+{
+  "id": "bricks",
+  "slug": "brick-break",
+  "version": "1.1.0",
+  "order": 50,
+  "title": "Brick Break",
+  "description": "Move the paddle. Clear the bricks.",
+  "entry": "index.js",
+  "controls": ["pointer", "arrow-left", "arrow-right"],
+  "durationSeconds": null,
+  "author": "Zinx",
+  "license": "MIT"
+}

@@ -13,4 +13,4 @@ for (const { manifest, code } of games) {
   if (/\b(eval|Function)\s*\(/.test(code)) throw new Error(`${manifest.slug}: dynamic code execution is not allowed`);
   if (/document\.cookie|localStorage|sessionStorage/.test(code)) throw new Error(`${manifest.slug}: games cannot access storage directly`);
 }
-process.stdout.write(`Validated ${games.length} Vibe Time games.\n`);
+process.stdout.write(`Validated ${games.length} VibeTiming games.\n`);

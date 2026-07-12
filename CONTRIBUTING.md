@@ -1,6 +1,6 @@
-# Contributing to Vibe Time
+# Contributing to VibeTiming
 
-Vibe Time accepts tiny games through GitHub pull requests. You do not need write access to the main repository.
+VibeTiming accepts tiny games through GitHub pull requests. You do not need write access to the main repository.
 
 ## Contribution flow
 

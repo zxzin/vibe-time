@@ -1,8 +1,8 @@
-# Vibe Time: Plugin + Sites + GitHub
+# VibeTiming: Plugin + Sites + GitHub
 
 ## Product split
 
-- **Codex plugin:** the native entry point. Mention Vibe Time, call `open_arcade`, and play inside Codex without leaving the task.
+- **Codex plugin:** the native entry point. Mention VibeTiming, call `open_arcade`, and play inside Codex without leaving the task.
 - **ChatGPT Site:** the zero-install demo and shareable edition. Open a URL in the Codex browser sidebar or any supported browser.
 - **Shared game source:** `games/` contains independent game modules; `packages/arcade-core/` contains the shell. One build emits identical plugin and Site arcades.
 
@@ -26,7 +26,7 @@ Add hosted persistence only if a later version needs cross-device profiles, glob
 
 ## Current private Site
 
-The existing Coding Breaks preview will be replaced by the public Vibe Time release after final release validation.
+The existing Coding Breaks preview will be replaced by the public VibeTiming release after final release validation.
 
 ## Official references
 
