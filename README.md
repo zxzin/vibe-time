@@ -31,6 +31,15 @@ node plugins/vibe-time/scripts/preview.cjs
 
 Open `http://127.0.0.1:4173`.
 
+## Install in Codex
+
+```bash
+codex plugin marketplace add zxzin/vibe-time
+codex plugin add vibe-time@vibe-time-zinx
+```
+
+Then start a new Codex task and mention `@Vibe Time`.
+
 ## Contribute a game
 
 Fork the repository, copy `games/_template`, keep the game within the contribution limits, and open a pull request. Contributors never need direct write access to this repository.

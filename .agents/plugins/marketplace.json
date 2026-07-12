@@ -1,7 +1,7 @@
 {
-  "name": "personal",
+  "name": "vibe-time-zinx",
   "interface": {
-    "displayName": "Personal"
+    "displayName": "Vibe Time Zinx"
   },
   "plugins": [
     {
