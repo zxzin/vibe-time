@@ -184,7 +184,8 @@
 
     .footer-strip { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 16px; color: var(--muted); font-size: 12px; }
     .storage-state { display: inline-flex; align-items: center; gap: 8px; }
-    .footer-signature { font: 800 9px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; opacity: .68; }
+    .footer-signature { color: inherit; font: 800 9px/1 ui-monospace, "SFMono-Regular", Consolas, monospace; letter-spacing: .1em; opacity: .68; text-decoration: none; }
+    .footer-signature:hover { color: var(--moss-dark); opacity: 1; }
     .local-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--moss); box-shadow: 0 0 0 4px color-mix(in oklch, var(--moss) 15%, transparent); }
 
     .play-view { display: none; }
@@ -270,7 +271,7 @@
         </div>
         <div class="shelf-actions"><button class="quick-play" id="quickPlayButton" type="button">▶ QUICK PLAY</button><span>One random round. No setup.</span></div>
         <div class="game-grid" id="gameGrid"></div>
-        <div class="footer-strip"><span class="storage-state"><span class="local-dot"></span><span id="storageLabel">Local mode · 0 rounds played</span></span><span class="footer-signature">VIBE TIME · ZINX</span></div>
+        <div class="footer-strip"><span class="storage-state"><span class="local-dot"></span><span id="storageLabel">Local mode · 0 rounds played</span></span><a class="footer-signature" href="https://github.com/zxzin/vibe-time" target="_blank" rel="noreferrer">OPEN SOURCE · ZINX</a></div>
       </section>
 
       <section class="play-view" id="playView">
