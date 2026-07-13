@@ -24,7 +24,7 @@ execFileSync("zip", [
   "vibe-timing/ui/*",
   "vibe-timing/scripts/*",
 ], { cwd: path.join(root, "plugins") });
-execFileSync("zip", ["-qr", skillArchive, "vibe-timing"], { cwd: path.join(root, "plugins", "vibe-timing", "skills") });
+execFileSync("zip", ["-qr", skillArchive, "play"], { cwd: path.join(root, "plugins", "vibe-timing", "skills") });
 
 const archives = [pluginArchive, skillArchive];
 const sums = archives.map((file) => {

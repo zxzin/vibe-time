@@ -10,7 +10,10 @@ if (manifest.name !== "vibe-timing") throw new Error("Plugin name must be vibe-t
 if (manifest.author?.name !== "Zinx") throw new Error("Plugin author must be Zinx");
 if (!fs.existsSync(path.join(plugin, "ui", "arcade.html"))) throw new Error("Built arcade is missing");
 if (manifest.mcpServers) throw new Error("Launcher plugin should not require an MCP server");
-const skill = fs.readFileSync(path.join(plugin, "skills", "vibe-timing", "SKILL.md"), "utf8");
+const skill = fs.readFileSync(path.join(plugin, "skills", "play", "SKILL.md"), "utf8");
+if (!skill.includes("name: play") || !skill.includes("# Play")) {
+  throw new Error("Launcher skill must use the concise Play entry name");
+}
 if (!skill.includes("coding-breaks-arcade.zinxoory.chatgpt.site") || !skill.includes("in-app browser")) {
   throw new Error("Launcher skill must open the production Site in the in-app browser");
 }

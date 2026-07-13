@@ -18,7 +18,7 @@ Windows PowerShell:
 irm https://raw.githubusercontent.com/zxzin/vibe-timing/main/install.ps1 | iex
 ```
 
-Start a new Codex task and type `@VibeTiming`. That is the whole flow.
+Start a new Codex task, type `@VibeTiming`, and choose `VibeTiming: Play`. That is the whole flow.
 
 The installer only runs the official Codex plugin commands shown in [Manual install](#manual-install). Re-run it whenever you want the newest plugin version.
 
