@@ -4,8 +4,8 @@ window.VIBE_GAMES.push({
   description: "Move left or right. Do not crash.",
   shortControl: "← → / Click",
   kicker: "Three lanes",
-  instruction: "Dodge the blocks",
-  panel: "Move left or right. Stay alive.",
+  instruction: "Dodge blocks and collect shields",
+  panel: "Move left or right. Green capsules block one crash.",
   hint: "← → / Click a lane",
   glyph: "◆",
   accent: "#4f87c7",
@@ -36,7 +36,9 @@ window.VIBE_GAMES.push({
       } else {
         lanes = [Math.floor(Math.random() * 3)];
       }
-      state.rows.push({ lanes, y: horizonY - 32, warning: .48, counted: false, color: state.rowIndex++ % 3 });
+      const safeLanes = [0, 1, 2].filter((lane) => !lanes.includes(lane));
+      const pickupLane = state.rowIndex === 0 || Math.random() < .3 ? safeLanes[Math.floor(Math.random() * safeLanes.length)] : null;
+      state.rows.push({ lanes, pickupLane, pickupTaken: false, y: horizonY - 32, warning: .48, counted: false, color: state.rowIndex++ % 3 });
     }
 
     function addTrail() {
@@ -133,6 +135,22 @@ window.VIBE_GAMES.push({
       ctx.fillRect(Math.round(x + 9 * scale), Math.round(row.y + height - 9 * scale), Math.round(width - 18 * scale), Math.max(3, Math.round(5 * scale)));
     }
 
+    function drawPickup(row) {
+      if (row.pickupLane === null || row.pickupTaken) return;
+      const { ctx, colors } = api;
+      const edge = roadEdges(row.y);
+      const scale = .42 + edge.t * .58;
+      const x = laneCenter(row.pickupLane, row.y);
+      const size = 28 * scale;
+      ctx.fillStyle = "rgba(0,0,0,.24)";
+      ctx.fillRect(x - size / 2 + 4, row.y - size / 2 + 4, size, size);
+      ctx.fillStyle = colors.moss;
+      ctx.fillRect(x - size / 2, row.y - size / 2, size, size);
+      ctx.fillStyle = colors.white;
+      ctx.fillRect(x - size * .18, row.y - size * .38, size * .36, size * .76);
+      ctx.fillRect(x - size * .38, row.y - size * .18, size * .76, size * .36);
+    }
+
     function drawPlayer() {
       const { ctx, colors } = api;
       const x = state.playerX;
@@ -152,6 +170,7 @@ window.VIBE_GAMES.push({
       ctx.fillStyle = colors.blue;
       ctx.fillRect(-24, 36, 10, 8);
       ctx.fillRect(14, 36, 10, 8);
+      if (state.shield) { ctx.strokeStyle = colors.white; ctx.lineWidth = 4; ctx.strokeRect(-36, -7, 72, 62); ctx.fillStyle = colors.moss; ctx.fillRect(-4, -15, 8, 8); }
       ctx.restore();
     }
 
@@ -163,7 +182,7 @@ window.VIBE_GAMES.push({
 
       state.rows.forEach((row) => {
         if (row.warning > 0) drawWarning(row);
-        else row.lanes.forEach((lane) => drawObstacle(row, lane));
+        else { row.lanes.forEach((lane) => drawObstacle(row, lane)); drawPickup(row); }
       });
       state.trail.forEach((p) => {
         ctx.globalAlpha = Math.max(0, p.life * 2.5);
@@ -182,6 +201,12 @@ window.VIBE_GAMES.push({
       api.text(`${api.getScore()} CLEARED`, 22, 31, 13, "#d8e3de");
       const speedLevel = Math.min(5, 1 + Math.floor((state.speed - 170) / 42));
       api.text(`SPEED ${"■".repeat(speedLevel)}${"□".repeat(5 - speedLevel)}`, 698, 31, 12, colors.blue, "right");
+      if (state.shield) api.text("SHIELD READY", 360, 31, 12, colors.moss, "center");
+      if (state.callout.life > 0) {
+        ctx.globalAlpha = Math.min(1, state.callout.life * 4);
+        api.text(state.callout.text, 360, 306, 15, state.callout.color, "center");
+        ctx.globalAlpha = 1;
+      }
     }
 
     function setLane(lane) {
@@ -191,6 +216,7 @@ window.VIBE_GAMES.push({
       state.lane = next;
       state.targetX = laneCenter(next, 360);
       state.lanePulse = .18;
+      state.lastMoveAt = state.time;
       api.beep(260 + next * 72, .022);
     }
 
@@ -214,6 +240,10 @@ window.VIBE_GAMES.push({
           crashTimer: 0,
           shake: 0,
           lanePulse: 0,
+          shield: 0,
+          cleanStreak: 0,
+          lastMoveAt: -10,
+          callout: { text: "", color: api.colors.white, life: 0 },
           dust: Array.from({ length: 30 }, (_, i) => ({ x: 12 + Math.random() * 696, y: Math.random() * 350, speed: 9 + Math.random() * 22, size: i % 5 === 0 ? 4 : 2, alpha: .06 + Math.random() * .12, color: i % 3 === 0 ? api.colors.blue : i % 3 === 1 ? api.colors.coral : api.colors.moss })),
         };
       },
@@ -221,6 +251,7 @@ window.VIBE_GAMES.push({
         state.time += dt;
         state.shake = Math.max(0, state.shake - dt * 4.8);
         state.lanePulse = Math.max(0, state.lanePulse - dt);
+        state.callout.life = Math.max(0, state.callout.life - dt * 1.8);
         state.speed = Math.min(390, 170 + state.time * 5.5);
         state.playerX += (state.targetX - state.playerX) * Math.min(1, dt * 15);
 
@@ -247,19 +278,42 @@ window.VIBE_GAMES.push({
         state.rows.forEach((row) => {
           if (row.warning > 0) row.warning -= dt;
           else row.y += state.speed * dt;
+          if (row.warning <= 0 && row.pickupLane !== null && !row.pickupTaken && row.y > 300 && row.y < 390 && Math.abs(laneCenter(row.pickupLane, row.y) - state.playerX) < 44) {
+            row.pickupTaken = true;
+            state.shield = 1;
+            api.addScore(2);
+            state.callout = { text: "SHIELD PICKUP +2", color: api.colors.moss, life: 1 };
+            api.impact({ x: state.playerX, y: 350, color: api.colors.moss, strength: 1.35, freeze: .018 });
+            api.beep(880, .045);
+          }
           if (!row.counted && row.y > 392) {
             row.counted = true;
-            api.addScore(1);
-            api.beep(510 + Math.min(150, api.getScore() * 4), .014);
+            state.cleanStreak += 1;
+            const near = row.lanes.length === 2 && state.time - state.lastMoveAt < .42;
+            const milestone = state.cleanStreak % 6 === 0;
+            const points = (row.lanes.length === 2 ? 2 : 1) + (near ? 2 : milestone ? 1 : 0);
+            api.addScore(points);
+            if (near || milestone) {
+              state.callout = { text: near ? `NEAR MISS +${points}` : `FLOW ×${state.cleanStreak}`, color: near ? api.colors.white : api.colors.moss, life: 1 };
+              api.impact({ x: state.playerX, y: 360, color: near ? api.colors.blue : api.colors.moss, strength: near ? 1.45 : 1.05, freeze: near ? .022 : .012 });
+            }
+            api.beep(510 + Math.min(190, api.getScore() * 4), near ? .028 : .014);
           }
         });
 
-        const collision = state.rows.some((row) => {
+        const collisionRow = state.rows.find((row) => {
           if (row.warning > 0 || row.y < 315 || row.y > 388) return false;
           return row.lanes.some((lane) => Math.abs(laneCenter(lane, row.y) - state.playerX) < 48);
         });
+        if (collisionRow && state.shield) {
+          state.shield = 0;
+          collisionRow.y = 460;
+          state.shake = .65;
+          state.callout = { text: "SHIELD SAVE", color: api.colors.white, life: 1 };
+          api.impact({ x: state.playerX, y: 355, color: api.colors.moss, strength: 1.8, freeze: .03 });
+          api.beep(940, .06);
+        } else if (collisionRow) crash();
         state.rows = state.rows.filter((row) => row.y < 435);
-        if (collision) crash();
         draw();
       },
       pointer({ x }) {

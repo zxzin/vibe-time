@@ -13,6 +13,7 @@
   const overlay = document.getElementById("overlay");
   const resultPanel = document.getElementById("resultPanel");
   const laneControls = document.getElementById("laneControls");
+  const stageWrap = document.getElementById("stageWrap");
   const scoreEl = document.getElementById("score");
   const bestEl = document.getElementById("highScore");
   const liveStatus = document.getElementById("liveStatus");
@@ -34,6 +35,8 @@
   let audioContext = null;
   let roundStartedAt = 0;
   let statsSelectedGame = null;
+  let juice = makeJuiceState();
+  const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches || false;
 
   progress = normalizeProgress(progress);
 
@@ -160,6 +163,8 @@
       button.className = "game-card";
       button.type = "button";
       button.dataset.game = game.id;
+      button.setAttribute("aria-label", `Play ${game.name}`);
+      button.title = `Play ${game.name}`;
       button.style.setProperty("--accent", game.accent);
       button.innerHTML = `<div class="card-art ${game.artClass || ""}" aria-hidden="true">${game.cardArt || ""}</div><div class="card-copy"><strong>${game.name}</strong><span class="best" data-best="${game.id}">Best 0</span></div>`;
       button.addEventListener("click", () => openGame(game.id));
@@ -305,6 +310,7 @@
   function begin() {
     const tracked = stopGame({ trackAbandon: true });
     score = 0;
+    juice = makeJuiceState();
     updateScore();
     resultPanel.hidden = true;
     overlay.classList.add("hidden");
@@ -383,14 +389,92 @@
   }
 
   function setScore(value) { score = Math.max(0, Math.floor(value)); updateScore(); }
-  function addScore(value = 1) { setScore(score + value); }
+  function addScore(value = 1) {
+    setScore(score + value);
+    if (value > 0) {
+      scoreEl.classList.remove("is-punched");
+      void scoreEl.offsetWidth;
+      scoreEl.classList.add("is-punched");
+    }
+  }
   function updateScore() { scoreEl.textContent = score; bestEl.textContent = progress.best[current] || 0; }
+
+  function makeJuiceState() {
+    return { freeze: 0, flash: 0, color: colors.white, x: 360, y: 220, ring: 0, particles: [] };
+  }
+
+  function impact({ x = 360, y = 220, color = colors.white, strength = 1, freeze = .012 } = {}) {
+    const power = Math.max(.35, Math.min(2, Number(strength) || 1));
+    juice.x = Number.isFinite(x) ? x : 360;
+    juice.y = Number.isFinite(y) ? y : 220;
+    juice.color = color || colors.white;
+    juice.flash = Math.max(juice.flash, .07 + power * .035);
+    juice.ring = Math.max(juice.ring, .18 + power * .08);
+    if (!reducedMotion) juice.freeze = Math.max(juice.freeze, Math.min(.035, Math.max(0, freeze)));
+    const count = reducedMotion ? 0 : Math.round(5 + power * 6);
+    for (let i = 0; i < count; i++) {
+      const angle = Math.PI * 2 * i / count + Math.random() * .2;
+      const speed = 70 + Math.random() * 110 * power;
+      juice.particles.push({
+        x: juice.x,
+        y: juice.y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life: .22 + Math.random() * .18,
+        maxLife: .4,
+        size: 3 + i % 3,
+        color: i % 4 === 0 ? colors.white : juice.color,
+      });
+    }
+    stageWrap.classList.remove("is-impact");
+    void stageWrap.offsetWidth;
+    stageWrap.classList.add("is-impact");
+  }
+
+  function drawJuice(dt) {
+    juice.flash = Math.max(0, juice.flash - dt * 1.9);
+    juice.ring = Math.max(0, juice.ring - dt);
+    juice.particles.forEach((particle) => {
+      particle.life -= dt;
+      particle.x += particle.vx * dt;
+      particle.y += particle.vy * dt;
+      particle.vy += 120 * dt;
+    });
+    juice.particles = juice.particles.filter((particle) => particle.life > 0);
+
+    ctx.save();
+    if (juice.flash > 0) {
+      ctx.globalAlpha = Math.min(.16, juice.flash);
+      ctx.fillStyle = juice.color;
+      ctx.fillRect(0, 0, canvas.width, 5);
+      ctx.fillRect(0, canvas.height - 5, canvas.width, 5);
+      ctx.fillRect(0, 0, 5, canvas.height);
+      ctx.fillRect(canvas.width - 5, 0, 5, canvas.height);
+    }
+    if (juice.ring > 0) {
+      const progress = 1 - juice.ring / .34;
+      const size = 24 + Math.max(0, progress) * 42;
+      ctx.globalAlpha = Math.min(1, juice.ring * 4);
+      ctx.strokeStyle = juice.color;
+      ctx.lineWidth = 3;
+      ctx.strokeRect(Math.round(juice.x - size / 2), Math.round(juice.y - size / 2), Math.round(size), Math.round(size));
+    }
+    juice.particles.forEach((particle) => {
+      ctx.globalAlpha = Math.max(0, particle.life / particle.maxLife);
+      ctx.fillStyle = particle.color;
+      ctx.fillRect(Math.round(particle.x), Math.round(particle.y), particle.size, particle.size);
+    });
+    ctx.restore();
+  }
 
   function loop(now) {
     if (!running) return;
     const dt = Math.min((now - lastTime) / 1000, .04);
     lastTime = now;
-    activeGame?.frame?.(dt, now);
+    const frozen = juice.freeze > 0;
+    juice.freeze = Math.max(0, juice.freeze - dt);
+    activeGame?.frame?.(frozen ? 0 : dt, now);
+    if (running) drawJuice(dt);
     if (running) raf = requestAnimationFrame(loop);
   }
 
@@ -416,7 +500,7 @@
   }
 
   function makeApi() {
-    return { canvas, ctx, colors, clear, roundRect, text, finish, setScore, addScore, getScore: () => score, beep };
+    return { canvas, ctx, colors, clear, roundRect, text, finish, setScore, addScore, getScore: () => score, beep, impact };
   }
 
   function canvasPoint(event) {

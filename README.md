@@ -26,18 +26,18 @@ VibeTiming is an open mini-game platform for the Codex side panel. Every game ha
 
 ## Play
 
-- **Bug Smash** — click fast, build an in-round combo.
-- **Stack Drop** — one-button timing with perfect-drop bonuses.
-- **Lane Dodge** — move left or right as the speed rises.
-- **Flap Byte** — one-button flying through shrinking gaps.
-- **Brick Break** — slide the paddle and clear each wall.
-- **Orbit Flip** — reverse direction to catch green and dodge red.
-- **Pulse Lock** — stop a moving pulse inside the target zone.
-- **Pixel Catch** — move a tray under falling RGBW pixels.
-- **Copy Lights** — replay an ever-growing color pattern.
-- **Hop Run** — jump over an accelerating stream of blocks.
-- **One Putt** — stop the aim line on the hole.
-- **Fuse Line** — join two signals at the center.
+- **Bug Smash** — build combos and grab dropped time chips.
+- **Stack Drop** — land boost blocks that widen the next drop.
+- **Lane Dodge** — collect a shield capsule that blocks one crash.
+- **Flap Byte** — fly through gates and catch temporary glide bytes.
+- **Brick Break** — catch WIDE, SLOW, and FIRE drops from broken bricks.
+- **Orbit Flip** — collect blue shield orbs before touching red.
+- **Pulse Lock** — hit rare charge cells for bonus time and slow motion.
+- **Pixel Catch** — catch magnet drops that pull pixels toward the tray.
+- **Copy Lights** — react to a timed power light after memory rounds.
+- **Hop Run** — collect three bytes to build a one-hit shield.
+- **One Putt** — sink powered holes to earn an extra shot.
+- **Fuse Line** — fuse narrow charged cores for time and bonus points.
 
 No accounts, ads, loot boxes, daily streak pressure, or paid randomness.
 

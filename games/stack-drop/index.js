@@ -4,8 +4,8 @@ window.VIBE_GAMES.push({
   description: "Click to drop the block.",
   shortControl: "Click / Space",
   kicker: "One button",
-  instruction: "Drop the block",
-  panel: "Click when the blocks line up.",
+  instruction: "Drop blocks and land boost blocks",
+  panel: "Line up each block. Green cores widen the next one.",
   hint: "Click / Space",
   glyph: "▰",
   accent: "#2f7d5a",
@@ -57,6 +57,12 @@ window.VIBE_GAMES.push({
       ctx.fillRect(Math.round(block.x + 5), Math.round(block.y + 5), Math.max(0, Math.round(block.w - 10)), 4);
       ctx.fillStyle = moving ? "rgba(47,125,90,.42)" : "rgba(0,0,0,.12)";
       ctx.fillRect(Math.round(block.x + 5), Math.round(block.y + block.h - 6), Math.max(0, Math.round(block.w - 10)), 4);
+      if (moving && block.power && block.w >= 34) {
+        ctx.fillStyle = api.colors.moss;
+        ctx.fillRect(Math.round(block.x + block.w / 2 - 12), Math.round(block.y + 5), 24, block.h - 10);
+        ctx.fillStyle = api.colors.white;
+        ctx.fillRect(Math.round(block.x + block.w / 2 - 3), Math.round(block.y + 9), 6, block.h - 18);
+      }
     }
 
     function drawOffcut(piece) {
@@ -92,7 +98,7 @@ window.VIBE_GAMES.push({
           ctx.save();
           ctx.translate(moving.x + moving.w / 2, moving.y + moving.h / 2);
           ctx.rotate(moving.rotation);
-          drawBlock({ x: -moving.w / 2, y: -moving.h / 2, w: moving.w, h: moving.h, color: state.blocks.length }, true);
+          drawBlock({ x: -moving.w / 2, y: -moving.h / 2, w: moving.w, h: moving.h, color: state.blocks.length, power: moving.power }, true);
           ctx.restore();
         } else {
           drawBlock(moving, true);
@@ -121,6 +127,7 @@ window.VIBE_GAMES.push({
         ctx.fillStyle = colors.white;
         ctx.fillRect(Math.round(below.x), Math.round(state.moving.y + state.moving.h + 7), Math.round(below.w), 2);
         ctx.globalAlpha = 1;
+        if (state.moving.power) api.text("BOOST BLOCK", 360, 78, 12, colors.moss, "center");
       }
     }
 
@@ -156,6 +163,7 @@ window.VIBE_GAMES.push({
       state.lock = .075;
       const below = state.blocks[state.blocks.length - 1];
       const moving = state.moving;
+      const powered = moving.power;
       const delta = moving.x - below.x;
       const perfect = Math.abs(delta) <= 7;
       const overlapLeft = perfect ? below.x : Math.max(moving.x, below.x);
@@ -168,27 +176,31 @@ window.VIBE_GAMES.push({
       state.perfect = perfect ? state.perfect + 1 : 0;
       const block = { x: overlapLeft, y: moving.y, w: overlap, h: moving.h, color: state.blocks.length };
       state.blocks.push(block);
-      const points = 1 + (state.perfect >= 3 ? 1 : 0);
+      const overdrive = perfect && state.perfect > 0 && state.perfect % 5 === 0;
+      let points = 1 + (state.perfect >= 3 ? 1 : 0);
+      if (overdrive) points += 3;
+      if (powered) points += 2;
       api.addScore(points);
+      api.impact({ x: block.x + block.w / 2, y: block.y + block.h / 2, color: perfect || powered ? api.colors.moss : api.colors.white, strength: overdrive ? 1.8 : powered ? 1.5 : perfect ? 1.12 : .58, freeze: overdrive ? .032 : powered ? .024 : perfect ? .018 : .006 });
       api.beep(perfect ? 620 + Math.min(180, state.perfect * 18) : 340 + api.getScore() * 9, .038);
       state.landingPulse = 1;
       state.shake = perfect ? .32 : .18;
-      state.callout = perfect ? { text: state.perfect >= 3 ? `PERFECT ×${state.perfect}` : "PERFECT", color: api.colors.moss, life: 1 } : { text: `+${points}`, color: api.colors.white, life: .75 };
+      state.callout = powered ? { text: `WIDE BOOST +${points}`, color: api.colors.moss, life: 1 } : perfect ? { text: overdrive ? `OVERDRIVE +${points}` : state.perfect >= 3 ? `PERFECT ×${state.perfect}` : "PERFECT", color: api.colors.moss, life: 1 } : { text: `+${points}`, color: api.colors.white, life: .75 };
 
       if (block.y < 145) {
         state.blocks.forEach((item) => { item.y += 35; });
         state.offcuts.forEach((item) => { item.y += 35; });
       }
       state.speed = Math.min(440, 174 + state.blocks.length * 14);
-      const nextWidth = Math.max(22, overlap);
-      state.moving = { x: moving.dir > 0 ? 18 : 702 - nextWidth, y: block.y - 35, w: nextWidth, h: 28, dir: -moving.dir };
+      const nextWidth = Math.min(310, Math.max(22, overlap + (powered ? 48 : 0)));
+      state.moving = { x: moving.dir > 0 ? 18 : 702 - nextWidth, y: block.y - 35, w: nextWidth, h: 28, dir: -moving.dir, power: Math.random() < .22 };
     }
 
     return {
       start() {
         state = {
           blocks: [{ x: 205, y: 350, w: 310, h: 29, color: 0 }],
-          moving: { x: 22, y: 315, w: 250, h: 28, dir: 1 },
+          moving: { x: 22, y: 315, w: 250, h: 28, dir: 1, power: true },
           speed: 174,
           perfect: 0,
           offcuts: [],

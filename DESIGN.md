@@ -2,7 +2,7 @@
 
 ## Intent
 
-Mood: a cheap pixel toy inside a clean macOS-like glass shell—quiet while code runs, lively only when touched. The Zinx signature is liquid-glass material, pixel HUD grammar, restrained square-particle atmosphere, and direct English copy. Deliberately low-fi, never careless.
+Mood: a modern flat 8-bit toy inside a clean macOS-like glass shell—quiet while code runs, lively only when touched. The Zinx signature is liquid-glass shell material, crisp red-white-blue-green pixel illustration, restrained square-particle atmosphere, and direct English copy. Deliberately low-fi, never blurry or careless.
 
 The interface must not drift into generic arcade neon, a SaaS card dashboard, or thick comic framing. Pixel details carry state and interaction; they are not a background texture.
 
@@ -37,7 +37,7 @@ The shell has three states: game shelf, active game, and personal leaderboard. T
 
 - Glass shell: translucent cool-white surface, controlled blur and saturation, one-pixel refractive rim, subtle lower shade.
 - Pixel atmosphere: sparse 2–4 px square particles behind the shell; never grids, scanlines, glow blobs, or textured fills.
-- Game cartridge: a 2:1 ImageGen gameplay cover, game name, and personal best only. Every cover must show the player, target, hazard, and direction clearly at sidebar size. Equal tiles are intentional because every choice has the same action and importance.
+- Game cartridge: a 2:1 modern flat cartoon pixel-art cover, game name, and personal best only. Covers use hard pixel edges, large dark-outlined silhouettes, flat RGBW color blocks, and at most one shadow tone; liquid glass belongs to the shell, not the illustration. Every cover must show the player, target, hazard, and direction clearly at sidebar size. Equal tiles are intentional because every choice has the same action and importance.
 - Primary action: moss fill with near-white text.
 - HUD chip: compact status, local mode, input, or ready label with square state tokens; never decorative prose.
 - Playfield: dark neutral stage with high-contrast pieces and no textured background.
@@ -47,6 +47,16 @@ The shell has three states: game shelf, active game, and personal leaderboard. T
 ## Motion
 
 Shell transitions use 150–220 ms ease-out motion. Game loops use requestAnimationFrame. Feedback can use short scale, pixel bursts, or color changes. Respect reduced motion by removing ambient particles and nonessential transitions while preserving game state feedback.
+
+### Game juice
+
+- Every game has three feedback weights: a quiet normal success, a stronger perfect/combo success, and one milestone moment. Constant flashing and constant shake are defects.
+- High-skill play earns visible rewards through perfect timing, near misses, streak multipliers, bonus targets, or escalating speed. Rewards stay inside the round; no currency, loot, or daily-loss mechanics.
+- Perfect actions may use a 12–35 ms hit stop, a short score punch, a bounded square-particle burst, and one concise HUD callout. Normal actions use fewer effects.
+- A game adds at most one secondary rule beyond its primary input and goal. The rule must be readable from the playfield without a tutorial.
+- Each game may surface one rare pickup or charged state. It must use the existing input, show its effect directly in the HUD or playfield, and expire within the current round.
+- Powerups reward attention or skilled positioning. They never become currencies, inventory systems, random purchases, or required progression.
+- Reduced-motion mode removes hit stop, stage scaling, and nonessential burst particles while preserving score, color, and state changes.
 
 ## Responsive Behavior
 

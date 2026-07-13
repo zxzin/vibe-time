@@ -1,7 +1,7 @@
 {
   "id": "putt",
   "slug": "one-putt",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "order": 110,
   "title": "One Putt",
   "description": "Click when the aim crosses the hole.",

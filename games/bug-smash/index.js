@@ -4,8 +4,8 @@ window.VIBE_GAMES.push({
   description: "Click bugs for 30 seconds.",
   shortControl: "Click",
   kicker: "30 seconds",
-  instruction: "Click the bugs",
-  panel: "Click every bug. Keep the combo alive.",
+  instruction: "Smash bugs and grab time chips",
+  panel: "Click bugs. Pick up the green chips they drop.",
   hint: "Click",
   glyph: "✹",
   accent: "#e55945",
@@ -66,7 +66,7 @@ window.VIBE_GAMES.push({
       ctx.fillStyle = "rgba(255,255,255,.11)";
       ctx.fillRect(22, 22, 244, 8);
       ctx.fillStyle = state.time < 7 ? colors.coral : colors.moss;
-      ctx.fillRect(22, 22, Math.max(0, 244 * state.time / 30), 8);
+      ctx.fillRect(22, 22, Math.min(244, Math.max(0, 244 * state.time / 30)), 8);
       api.text(`${Math.max(0, Math.ceil(state.time))} SEC`, 282, 31, 13, "#d8e3de");
 
       if (state.combo >= 2) {
@@ -117,12 +117,29 @@ window.VIBE_GAMES.push({
       ctx.restore();
     }
 
+    function drawChip(chip) {
+      const { ctx, colors } = api;
+      const bob = Math.sin(chip.phase) * 4;
+      ctx.globalAlpha = Math.min(1, chip.life * 3);
+      ctx.fillStyle = "rgba(0,0,0,.24)";
+      ctx.fillRect(chip.x - 15 + 4, chip.y - 15 + bob + 4, 30, 30);
+      ctx.fillStyle = colors.moss;
+      ctx.fillRect(chip.x - 15, chip.y - 15 + bob, 30, 30);
+      ctx.fillStyle = colors.white;
+      ctx.fillRect(chip.x - 8, chip.y - 8 + bob, 16, 16);
+      ctx.fillStyle = colors.moss;
+      ctx.fillRect(chip.x - 2, chip.y - 7 + bob, 4, 14);
+      ctx.fillRect(chip.x - 7, chip.y - 2 + bob, 14, 4);
+      ctx.globalAlpha = 1;
+    }
+
     function draw() {
       const { ctx, colors } = api;
       drawBackdrop();
       ctx.save();
       if (state.shake > 0) ctx.translate((Math.random() - .5) * state.shake * 10, (Math.random() - .5) * state.shake * 7);
       state.bugs.forEach(drawBug);
+      state.chips.forEach(drawChip);
       state.particles.forEach((p) => {
         ctx.globalAlpha = Math.max(0, p.life * 2.4);
         ctx.fillStyle = p.color;
@@ -160,8 +177,10 @@ window.VIBE_GAMES.push({
         state = {
           time: 30,
           bugs: [],
+          chips: [],
           spawnIn: .05,
           combo: 0,
+          hits: 0,
           particles: [],
           popups: [],
           cursor: { x: 360, y: 220, visible: false, pulse: 0, hit: false },
@@ -191,6 +210,8 @@ window.VIBE_GAMES.push({
         });
         if (expired) state.combo = 0;
         state.bugs = state.bugs.filter((bug) => bug.life > 0);
+        state.chips.forEach((chip) => { chip.life -= dt; chip.phase += dt * 5; chip.y += chip.vy * dt; });
+        state.chips = state.chips.filter((chip) => chip.life > 0 && chip.y < 365);
 
         state.particles.forEach((p) => { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 95 * dt; });
         state.particles = state.particles.filter((p) => p.life > 0);
@@ -204,6 +225,20 @@ window.VIBE_GAMES.push({
       },
       pointer({ x, y }) {
         state.cursor = { x, y, visible: true, pulse: 1, hit: false };
+        for (let i = state.chips.length - 1; i >= 0; i--) {
+          const chip = state.chips[i];
+          if (Math.hypot(x - chip.x, y - chip.y - Math.sin(chip.phase) * 4) <= 24) {
+            state.chips.splice(i, 1);
+            state.time = Math.min(34, state.time + 2.5);
+            api.addScore(2);
+            api.impact({ x, y, color: api.colors.moss, strength: 1.45, freeze: .022 });
+            api.beep(920, .055);
+            burst(x, y, api.colors.moss, 18);
+            popup(x, y - 28, "TIME +2", api.colors.white);
+            state.cursor.hit = true;
+            return;
+          }
+        }
         for (let i = state.bugs.length - 1; i >= 0; i--) {
           const bug = state.bugs[i];
           if (Math.hypot(x - bug.x, y - bug.y) <= bug.size + 13) {
@@ -212,9 +247,13 @@ window.VIBE_GAMES.push({
             const base = bug.type === "gold" ? 3 : bug.type === "dash" ? 2 : 1;
             const points = base + Math.floor(state.combo / 6);
             api.addScore(points);
+            api.impact({ x, y, color: bug.type === "gold" ? api.colors.moss : bug.type === "dash" ? api.colors.blue : api.colors.coral, strength: bug.type === "gold" ? 1.65 : bug.type === "dash" ? 1.1 : .72, freeze: bug.type === "gold" ? .03 : .012 });
             api.beep((bug.type === "gold" ? 690 : 430) + state.combo * 10, .026);
             burst(x, y, bug.type === "gold" ? api.colors.moss : bug.type === "dash" ? api.colors.blue : api.colors.coral, bug.type === "gold" ? 18 : 12);
             popup(x, y - 26, `+${points}`, bug.type === "gold" ? api.colors.moss : api.colors.white);
+            state.hits += 1;
+            if (state.hits === 1 || bug.type === "gold" || Math.random() < .18) state.chips.push({ x, y: Math.min(338, y + 8), vy: 10, life: 2.25, phase: Math.random() * Math.PI * 2 });
+            if (state.combo % 5 === 0) popup(x, y - 50, state.combo >= 10 ? `FEVER ×${state.combo}` : `RUSH ×${state.combo}`, api.colors.moss);
             state.cursor.hit = true;
             state.shake = bug.type === "gold" ? .8 : .42;
             return;

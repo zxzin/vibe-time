@@ -1,3 +1,14 @@
+# VibeTiming 1.2.0
+
+## Powerup update
+
+- Added a visible pickup or charged event to every game without adding new controls.
+- Brick Break bricks now drop WIDE, SLOW, and FIRE powers for the paddle and ball.
+- Added time chips, boost blocks, shield capsules, glide bytes, magnet drops, power lights, extra shots, and charged cores across the other games.
+- Guaranteed one early powerup in each first run so the new mechanic teaches itself before later randomized appearances.
+- Added stronger score punches, bounded pixel bursts, short hit-stop, combo milestones, and reduced-motion fallbacks.
+- Kept every game under the 40 KB contribution limit and fixed compact side-panel result controls.
+
 # VibeTiming 1.1.1
 
 ## Shorter Codex entry

@@ -1,7 +1,7 @@
 {
   "id": "stack",
   "slug": "stack-drop",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "order": 20,
   "title": "Stack Drop",
   "description": "Line it up and drop. Miss the tower and it is over.",
