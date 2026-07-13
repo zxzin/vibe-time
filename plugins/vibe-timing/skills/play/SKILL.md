@@ -1,11 +1,11 @@
 ---
-name: vibe-timing
+name: play
 description: Open the VibeTiming 12-game mini arcade by Zinx. Use when the user mentions VibeTiming, asks to play while waiting for code, or names any bundled game.
 ---
 
-# VibeTiming
+# Play
 
-Open the arcade immediately. Do not ask setup questions and do not explain the plugin before opening it.
+Open the VibeTiming arcade immediately. Do not ask setup questions and do not explain the plugin before opening it.
 
 Use Codex's in-app browser and open the matching URL below. Keep the arcade in the side browser so the user can continue coding in the main task.
 

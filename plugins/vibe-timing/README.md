@@ -23,4 +23,4 @@ Open `http://127.0.0.1:4173`.
 
 ## Plugin entry
 
-Mention or invoke VibeTiming. Its bundled skill opens the arcade immediately in Codex's in-app browser. If the user names a game, the skill opens that game directly.
+Mention or invoke VibeTiming and choose `VibeTiming: Play`. The bundled skill opens the arcade immediately in Codex's in-app browser. If the user names a game, the skill opens that game directly.

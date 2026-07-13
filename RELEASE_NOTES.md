@@ -1,3 +1,11 @@
+# VibeTiming 1.1.1
+
+## Shorter Codex entry
+
+- Renamed the launcher skill from `VibeTiming` to `Play`.
+- The Codex composer now shows the concise entry `VibeTiming: Play`.
+- Updated install and plugin documentation to match the new entry name.
+
 # VibeTiming 1.1.0
 
 VibeTiming now uses a public GitHub marketplace as its primary distribution channel.
