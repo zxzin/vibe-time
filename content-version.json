@@ -1,20 +1,20 @@
 {
   "product": "VibeTiming",
-  "version": "1.1.0",
-  "contentVersion": "2026.07.12.9",
+  "version": "1.2.0",
+  "contentVersion": "2026.07.13.1",
   "developer": "Zinx",
   "games": {
-    "bugs": "1.0.0",
-    "stack": "1.0.0",
-    "dodge": "1.0.0",
-    "flap": "1.1.0",
-    "bricks": "1.1.0",
-    "orbit": "1.1.0",
+    "bugs": "1.2.0",
+    "stack": "1.2.0",
+    "dodge": "1.2.0",
+    "flap": "1.2.0",
+    "bricks": "1.2.0",
+    "orbit": "1.2.0",
     "pulse": "1.2.0",
-    "catch": "1.1.0",
-    "lights": "1.1.0",
-    "hop": "1.1.0",
-    "putt": "1.1.0",
+    "catch": "1.2.0",
+    "lights": "1.2.0",
+    "hop": "1.2.0",
+    "putt": "1.2.0",
     "fuse": "1.2.0"
   }
 }

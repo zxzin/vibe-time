@@ -11,6 +11,8 @@ An open pixel arcade by **Zinx**, built for the moments while code runs:
 
 The installed plugin is a lightweight launcher skill. Mentioning VibeTiming opens the public arcade in Codex's side browser, so there is no local server setup, API key, or account. The game surface keeps play time, total score, recent runs, and per-game personal rankings in its local storage. No leaderboard data is sent to Zinx.
 
+Version 1.2 adds visible in-round powerups across all twelve games. These rewards use the original controls and disappear at the end of the round; there is no currency, inventory, or account progression.
+
 The repository still contains the dependency-free local MCP server for development and offline preview.
 
 ## Preview

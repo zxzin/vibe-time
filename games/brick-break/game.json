@@ -1,7 +1,7 @@
 {
   "id": "bricks",
   "slug": "brick-break",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "order": 50,
   "title": "Brick Break",
   "description": "Move the paddle. Clear the bricks.",

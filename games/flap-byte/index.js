@@ -4,8 +4,8 @@ window.VIBE_GAMES.push({
   description: "Click to flap through the gaps.",
   shortControl: "Click / Space",
   kicker: "One button",
-  instruction: "Flap through the gaps",
-  panel: "Click to flap. Do not touch the gates.",
+  instruction: "Flap through gates and grab glide bytes",
+  panel: "Click to flap. Green bytes soften gravity for a moment.",
   hint: "Click / Space",
   glyph: "◆",
   accent: "#4f87c7",
@@ -14,9 +14,9 @@ window.VIBE_GAMES.push({
   create(api) {
     let state;
 
-    function addGate(x = 760) {
+    function addGate(x = 760, forceByte = false) {
       const gap = Math.max(108, 142 - state.time * .65);
-      state.gates.push({ x, width: 62, gapY: 86 + Math.random() * (228 - gap), gap, counted: false });
+      state.gates.push({ x, width: 62, gapY: 86 + Math.random() * (228 - gap), gap, counted: false, byte: forceByte || Math.random() < .5, byteTaken: false });
     }
 
     function flap() {
@@ -65,6 +65,7 @@ window.VIBE_GAMES.push({
         ctx.fillStyle = colors.white;
         ctx.fillRect(gate.x - 6, gate.gapY - 8, gate.width + 12, 8);
         ctx.fillRect(gate.x - 6, gate.gapY + gate.gap, gate.width + 12, 8);
+        if (gate.byte && !gate.byteTaken) { const bx = gate.x + gate.width / 2; const by = gate.gapY + gate.gap / 2; ctx.fillStyle = "rgba(22,140,97,.22)"; ctx.fillRect(bx - 17, by - 17, 34, 34); ctx.fillStyle = colors.moss; ctx.fillRect(bx - 11, by - 11, 22, 22); ctx.fillStyle = colors.white; ctx.fillRect(bx - 4, by - 4, 8, 8); }
       });
 
       state.trail.forEach((p) => {
@@ -93,6 +94,12 @@ window.VIBE_GAMES.push({
 
       api.text(`${api.getScore()} GAPS`, 22, 31, 13, "#d8e3de");
       api.text(`SPEED ${Math.min(5, 1 + Math.floor(state.time / 8))}`, 698, 31, 12, colors.blue, "right");
+      if (state.glideFor > 0) api.text(`GLIDE ${state.glideFor.toFixed(1)}`, 360, 31, 12, colors.moss, "center");
+      if (state.callout.life > 0) {
+        ctx.globalAlpha = Math.min(1, state.callout.life * 4);
+        api.text(state.callout.text, 360, 94, 16, state.callout.color, "center");
+        ctx.globalAlpha = 1;
+      }
       if (!state.started) api.text("CLICK TO FLY", 360, 350, 15, colors.white, "center");
     }
 
@@ -109,14 +116,19 @@ window.VIBE_GAMES.push({
           shake: 0,
           flapFlash: 0,
           trail: [],
+          perfectStreak: 0,
+          glideFor: 0,
+          callout: { text: "", color: api.colors.white, life: 0 },
           dust: Array.from({ length: 26 }, (_, i) => ({ x: Math.random() * 740, y: 68 + Math.random() * 315, size: i % 5 === 0 ? 4 : 2, speed: 8 + Math.random() * 20, alpha: .06 + Math.random() * .12, color: i % 3 === 0 ? api.colors.blue : i % 3 === 1 ? api.colors.coral : api.colors.moss })),
         };
-        addGate(610);
+        addGate(610, true);
       },
       frame(dt) {
         if (!state.started) { draw(); return; }
         state.time += dt;
+        state.glideFor = Math.max(0, state.glideFor - dt);
         state.shake = Math.max(0, state.shake - dt * 5);
+        state.callout.life = Math.max(0, state.callout.life - dt * 1.8);
         state.trail.forEach((p) => { p.life -= dt; p.x += p.vx * dt; if (p.vy) { p.y += p.vy * dt; p.vy += 180 * dt; } });
         state.trail = state.trail.filter((p) => p.life > 0);
         if (state.crashed) {
@@ -128,12 +140,36 @@ window.VIBE_GAMES.push({
           return;
         }
 
-        state.bird.vy += 820 * dt;
+        state.bird.vy += (state.glideFor > 0 ? 610 : 820) * dt;
         state.bird.y += state.bird.vy * dt;
         const speed = Math.min(285, 170 + state.time * 4.2);
         state.gates.forEach((gate) => {
           gate.x -= speed * dt;
-          if (!gate.counted && gate.x + gate.width < state.bird.x) { gate.counted = true; api.addScore(1); api.beep(530, .018); }
+          if (gate.byte && !gate.byteTaken) {
+            const bx = gate.x + gate.width / 2;
+            const by = gate.gapY + gate.gap / 2;
+            if (Math.abs(bx - state.bird.x) < 27 && Math.abs(by - state.bird.y) < 25) {
+              gate.byteTaken = true;
+              state.glideFor = 2.8;
+              api.addScore(2);
+              state.callout = { text: "GLIDE BYTE +2", color: api.colors.moss, life: 1 };
+              api.impact({ x: state.bird.x, y: state.bird.y, color: api.colors.moss, strength: 1.4, freeze: .02 });
+              api.beep(900, .05);
+            }
+          }
+          if (!gate.counted && gate.x + gate.width < state.bird.x) {
+            gate.counted = true;
+            const centerMiss = Math.abs(state.bird.y - (gate.gapY + gate.gap / 2));
+            const perfect = centerMiss < 22;
+            state.perfectStreak = perfect ? state.perfectStreak + 1 : 0;
+            const points = perfect ? 2 + Math.floor(state.perfectStreak / 4) : 1;
+            api.addScore(points);
+            if (perfect) {
+              state.callout = { text: state.perfectStreak >= 3 ? `CENTER ×${state.perfectStreak}` : `CENTER +${points}`, color: api.colors.moss, life: 1 };
+              api.impact({ x: state.bird.x, y: state.bird.y, color: api.colors.moss, strength: state.perfectStreak >= 4 ? 1.55 : 1.05, freeze: .018 });
+            }
+            api.beep(perfect ? 720 + Math.min(160, state.perfectStreak * 18) : 530, perfect ? .035 : .018);
+          }
         });
         state.gates = state.gates.filter((gate) => gate.x > -90);
         state.spawnIn -= dt;

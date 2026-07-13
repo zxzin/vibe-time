@@ -1,6 +1,6 @@
 {
   "name": "vibe-timing",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "An open pixel arcade for the moments while your code runs.",
   "author": {
     "name": "Zinx",
@@ -14,7 +14,7 @@
   "interface": {
     "displayName": "VibeTiming",
     "shortDescription": "Tiny games while your code runs.",
-    "longDescription": "Open a lightweight 12-game pixel arcade in the Codex side browser with one mention. Personal run history and per-game records stay in the game surface. Built as an open game platform by Zinx.",
+    "longDescription": "Open a lightweight 12-game pixel arcade in the Codex side browser with one mention. Every game now includes visible powerups or rare charged events, while personal records stay local. Built as an open game platform by Zinx.",
     "developerName": "Zinx",
     "category": "Productivity",
     "capabilities": [

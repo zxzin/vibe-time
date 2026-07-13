@@ -1,7 +1,7 @@
 {
   "id": "dodge",
   "slug": "lane-dodge",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "order": 30,
   "title": "Lane Dodge",
   "description": "Move left or right. Stay alive and keep scoring.",
